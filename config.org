@@ -112,6 +112,11 @@
     "wq" '(evil-window-delete :wk "Delete window"))
 
   (my-leader-keys
+    "q"  '(:ignore t :wk "Quit")
+    "qq" '(save-buffers-kill-terminal :wk "Quit Emacs"))
+
+
+  (my-leader-keys
     "h"  '(:ignore t :wk "Help")
     "ha" '(about-emacs :wk "About Emacs")
     "hm" '(view-emacs-news :wk "View Emacs manuel"))
