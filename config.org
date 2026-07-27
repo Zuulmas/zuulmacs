@@ -71,6 +71,7 @@
 #+begin_src emacs-lisp
 
 (use-package general
+  :ensure t
   :config
   (general-evil-setup)
 

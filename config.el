@@ -29,6 +29,7 @@
   (evil-collection-init))
 
 (use-package general
+  :ensure t
   :config
   (general-evil-setup)
 
@@ -152,7 +153,6 @@
 (use-package flycheck
   :ensure t
   :defer t
-  :diminish
   :init (global-flycheck-mode))
 
 (use-package company
