@@ -172,6 +172,4 @@
                        (or (equal major-mode 'vterm-mode)
                            (string-prefix-p vterm-buffer-name (buffer-name buffer))))))
                  (display-buffer-reuse-window display-buffer-below-selected)
-                 (side . right)
-                 (reusable-frames . visible)
-                 (window-width . 0.4))))
+                 (reusable-frames . visible))))
