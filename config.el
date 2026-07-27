@@ -39,7 +39,7 @@
     :global-prefix "C-SPC") ;; access leader in insert mode
 
   (my-leader-keys
-    "SPC" '(counsel-M-x :wk "Counsel M-x"))
+    ":" '(execute-extended-command :wk "M-x"))
 
   (my-leader-keys
     "f"  '(:ignore t :wk "Files")
@@ -65,7 +65,12 @@
     "wk" '(evil-window-up :wk "Window up")
     "wl" '(evil-window-right :wk "Window right")
     "ww" '(evil-window-next :wk "Goto next window")
-    "wq"  '(evil-window-delete :wk "Delete window"))
+    "wq" '(evil-window-delete :wk "Delete window"))
+
+  (my-leader-keys
+    "h"  '(:ignore t :wk "Help")
+    "ha" '(about-emacs :wk "About Emacs")
+    "hm" '(view-emacs-news :wk "View Emacs manuel"))
 
 
 
