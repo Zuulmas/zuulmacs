@@ -1,4 +1,2 @@
-#+TITLE: My Project Name
-
-* About
+#+TITLE: Zuulmacs
 My GNU Emacs config, still a work in progress...
