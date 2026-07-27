@@ -32,26 +32,34 @@
   :config
   (general-evil-setup)
 
-  (general-create-definer my-leader-def
+  (general-create-definer my-leader-keys
     :states '(normal insert visual emacs)
     :keymaps 'override
     :prefix "SPC"
     :global-prefix "C-SPC") ;; access leader in insert mode
 
-  (my-leader-def
+  (my-leader-keys
+    "SPC" '(counsel-M-x :wk "Counsel M-x"))
+
+  (my-leader-keys
     "f"  '(:ignore t :wk "files")
     "ff" '(find-file :wk "find file")
     "fs" '(save-buffer :wk "save file"))
 
-  (my-leader-def
+  (my-leader-keys
     "b"  '(:ignore t :wk "buffers")
     "bb" '(switch-to-buffer :wk "switch buffer")
-    "bk" '(kill-buffer :wk "kill buffer"))
+    "bk" '(kill-buffer :wk "kill buffer")
+    "bp" '(previous-buffer :wk "previous buffer"))
+
+  (my-leader-keys
+     "d" '(:ignore t :wk "Dired")
+     "dd" '(dired :wk "open dired"))
 
 )
 
 (which-key-mode 1)
-(which-key-setup-side-window-right-bottom)
+(which-key-setup-side-window-bottom)
 
 (set-face-attribute 'default nil
   :font "JetBrainsMono Nerd Font"
@@ -78,3 +86,7 @@
   (doom-themes-org-config))
 
 (load-theme 'doom-nord t)
+
+(use-package toc-org
+    :commands toc-org-enable
+    :init (add-hook 'org-mode-hook 'toc-org-enable))
