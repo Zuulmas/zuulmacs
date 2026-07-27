@@ -100,16 +100,17 @@
 
 (global-display-line-numbers-mode 1)
 
+;;(global-font-lock-mode 1)
+
 (use-package doom-themes
   :ensure t
-  :custom
-  ;; Global settings (defaults)
-  (doom-themes-enable-bold t)   ; if nil, bold is universally disabled
-  (doom-themes-enable-italic t) ; if nil, italics is universally disabled
+  :init
+  (setq doom-themes-enable-bold t
+        doom-themes-enable-italic t)
+  :config
+  (load-theme 'doom-nord t)
   (doom-themes-visual-bell-config)
   (doom-themes-org-config))
-
-(load-theme 'doom-nord t)
 
 (add-to-list 'default-frame-alist '(alpha-background . 90))
 
@@ -136,8 +137,8 @@
 (setq auto-save-default nil) ;; no #...# auto-save files
 
 (use-package toc-org
-    :commands toc-org-enable
-    :init (add-hook 'org-mode-hook 'toc-org-enable))
+  :ensure t
+  :hook (org-mode . toc-org-enable))
 
 (use-package pdf-tools
   :ensure t
