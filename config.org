@@ -14,6 +14,7 @@
   - [[#doom-themes][DOOM themes]]
   - [[#transparency][Transparency]]
   - [[#dashboard][Dashboard]]
+  - [[#other-stuff][Other stuff]]
 - [[#org-mode][ORG MODE]]
   - [[#table-of-contents][Table Of Contents]]
 - [[#pdfs][PDFs]]
@@ -197,6 +198,13 @@
   :config
   (dashboard-setup-startup-hook))
 
+#+end_src
+
+** Other stuff
+#+begin_src emacs-lisp
+(setq use-file-dialog nil)   ;; No file dialog
+(setq use-dialog-box nil)    ;; No dialog box
+(setq pop-up-windows nil)    ;; No popup windows
 #+end_src
 
 * ORG MODE
