@@ -1,0 +1,4 @@
+#+TITLE: My Project Name
+
+* About
+My GNU Emacs config, still a work in progress...
