@@ -102,6 +102,22 @@
 
 (add-to-list 'default-frame-alist '(alpha-background . 90))
 
+(use-package dashboard
+  :ensure t
+  :init
+  (setq initial-buffer-choice 'dashboard-open)
+  (setq initial-scratch-message nil)
+  (setq dashboard-set-heading-icons t)
+  (setq dashboard-set-file-icons t)
+  ;;(setq dashboard-startup-banner 'logo) ;; use standard emacs logo as banner
+  (setq dashboard-center-content nil) ;; set to 't' for centered content
+  (setq dashboard-items '((recents . 5)
+                          (projects . 3)))
+  :custom
+  (dashboard-modify-heading-icons '((recents . "file-text")))
+  :config
+  (dashboard-setup-startup-hook))
+
 (use-package toc-org
     :commands toc-org-enable
     :init (add-hook 'org-mode-hook 'toc-org-enable))
