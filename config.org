@@ -18,6 +18,8 @@
 - [[#org-mode][ORG MODE]]
   - [[#table-of-contents][Table Of Contents]]
 - [[#pdfs][PDFs]]
+- [[#flycheck][FLYCHECK]]
+- [[#company][COMPANY]]
 - [[#language-support][LANGUAGE SUPPORT]]
 - [[#shells-and-terminals][SHELLS AND TERMINALS]]
   - [[#vterm][Vterm]]
@@ -205,6 +207,8 @@
 (setq use-file-dialog nil)   ;; No file dialog
 (setq use-dialog-box nil)    ;; No dialog box
 (setq pop-up-windows nil)    ;; No popup windows
+(setq make-backup-files nil) ;; no ~ backup files
+(setq auto-save-default nil) ;; no #...# auto-save files
 #+end_src
 
 * ORG MODE
@@ -226,9 +230,25 @@
   :config (add-to-list 'revert-without-query ".pdf"))
 
 (add-hook 'pdf-view-mode-hook #'(lambda () (interactive) (display-line-numbers-mode -1)
-                                                         (blink-cursor-mode -1)
-                                                         (doom-modeline-mode -1)))
+                                                         (blink-cursor-mode -1)))
 
+#+end_src
+
+
+* FLYCHECK
+#+begin_src emacs-lisp
+(use-package flycheck
+  :ensure t
+  :defer t
+  :init (global-flycheck-mode))
+#+end_src
+
+* COMPANY
+#+begin_src emacs-lisp
+(use-package company
+  :ensure t
+  :config
+  (global-company-mode t))
 #+end_src
 
 * LANGUAGE SUPPORT
@@ -245,8 +265,8 @@
 
 (use-package lsp-ui
   :ensure t
-  :commands lsp-ui-mode)
-
+  :commands lsp-ui-mode
+  :hook (lsp-mode . lsp-ui-mode))
 ;; C/C++ specific
 ;; clangd is auto-detected by lsp-mode, no extra config usually needed
 

@@ -131,6 +131,8 @@
 (setq use-file-dialog nil)   ;; No file dialog
 (setq use-dialog-box nil)    ;; No dialog box
 (setq pop-up-windows nil)    ;; No popup windows
+(setq make-backup-files nil) ;; no ~ backup files
+(setq auto-save-default nil) ;; no #...# auto-save files
 
 (use-package toc-org
     :commands toc-org-enable
@@ -145,8 +147,18 @@
   :config (add-to-list 'revert-without-query ".pdf"))
 
 (add-hook 'pdf-view-mode-hook #'(lambda () (interactive) (display-line-numbers-mode -1)
-                                                         (blink-cursor-mode -1)
-                                                         (doom-modeline-mode -1)))
+                                                         (blink-cursor-mode -1)))
+
+(use-package flycheck
+  :ensure t
+  :defer t
+  :diminish
+  :init (global-flycheck-mode))
+
+(use-package company
+  :ensure t
+  :config
+  (global-company-mode t))
 
 ;; More language support will be added..
 (use-package lsp-mode
@@ -159,8 +171,8 @@
 
 (use-package lsp-ui
   :ensure t
-  :commands lsp-ui-mode)
-
+  :commands lsp-ui-mode
+  :hook (lsp-mode . lsp-ui-mode))
 ;; C/C++ specific
 ;; clangd is auto-detected by lsp-mode, no extra config usually needed
 
