@@ -42,19 +42,32 @@
     "SPC" '(counsel-M-x :wk "Counsel M-x"))
 
   (my-leader-keys
-    "f"  '(:ignore t :wk "files")
-    "ff" '(find-file :wk "find file")
-    "fs" '(save-buffer :wk "save file"))
+    "f"  '(:ignore t :wk "Files")
+    "ff" '(find-file :wk "Find file")
+    "fs" '(save-buffer :wk "Save file"))
 
   (my-leader-keys
     "b"  '(:ignore t :wk "buffers")
-    "bb" '(switch-to-buffer :wk "switch buffer")
-    "bk" '(kill-buffer :wk "kill buffer")
-    "bp" '(previous-buffer :wk "previous buffer"))
+    "bb" '(switch-to-buffer :wk "Switch buffer")
+    "bk" '(kill-buffer :wk "Kill buffer")
+    "bp" '(previous-buffer :wk "Previous buffer"))
 
   (my-leader-keys
-     "d" '(:ignore t :wk "Dired")
-     "dd" '(dired :wk "open dired"))
+    "d"  '(:ignore t :wk "Dired")
+    "dd" '(dired :wk "open dired"))
+
+  (my-leader-keys
+    "w"  '(:ignore t :wk "Windows")
+    "ws" '(evil-window-split :wk "Horizontal split window")
+    "wv" '(evil-window-vsplit :wk "Vertical split window")
+    "wh" '(evil-window-left :wk "Window left")
+    "wj" '(evil-window-down :wk "Window down")
+    "wk" '(evil-window-up :wk "Window up")
+    "wl" '(evil-window-right :wk "Window right")
+    "ww" '(evil-window-next :wk "Goto next window")
+    "wq"  '(evil-window-delete :wk "Delete window"))
+
+
 
 )
 
