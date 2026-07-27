@@ -100,6 +100,24 @@
 
 (load-theme 'doom-nord t)
 
+(add-to-list 'default-frame-alist '(alpha-background . 90))
+
 (use-package toc-org
     :commands toc-org-enable
     :init (add-hook 'org-mode-hook 'toc-org-enable))
+
+;; More language support will be added..
+(use-package lsp-mode
+  :ensure t
+  :init
+  (setq lsp-keymap-prefix "C-c l")
+  :hook
+  ((c-mode c++-mode) . lsp-deferred)
+  :commands lsp lsp-deferred)
+
+(use-package lsp-ui
+  :ensure t
+  :commands lsp-ui-mode)
+
+;; C/C++ specific
+;; clangd is auto-detected by lsp-mode, no extra config usually needed

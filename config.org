@@ -12,8 +12,10 @@
   - [[#disable-bar-and-scroll][Disable bar and scroll]]
   - [[#line-numbers][Line numbers]]
   - [[#doom-themes][DOOM themes]]
+  - [[#transparency][Transparency]]
 - [[#org-mode][ORG MODE]]
   - [[#table-of-contents][Table Of Contents]]
+- [[#language-support][LANGUAGE SUPPORT]]
 - [[#shells-and-terminals][SHELLS AND TERMINALS]]
   - [[#vterm][Vterm]]
 
@@ -159,6 +161,10 @@
 
 #+end_src
 
+** Transparency
+#+begin_src emacs-lisp
+(add-to-list 'default-frame-alist '(alpha-background . 90))
+#+end_src
 
 * ORG MODE
 ** Table Of Contents
@@ -167,6 +173,29 @@
     :commands toc-org-enable
     :init (add-hook 'org-mode-hook 'toc-org-enable))
 #+end_src
+
+
+* LANGUAGE SUPPORT
+#+begin_src emacs-lisp
+
+;; More language support will be added..
+(use-package lsp-mode
+  :ensure t
+  :init
+  (setq lsp-keymap-prefix "C-c l")
+  :hook
+  ((c-mode c++-mode) . lsp-deferred)
+  :commands lsp lsp-deferred)
+
+(use-package lsp-ui
+  :ensure t
+  :commands lsp-ui-mode)
+
+;; C/C++ specific
+;; clangd is auto-detected by lsp-mode, no extra config usually needed
+
+#+end_src
+
 
 * SHELLS AND TERMINALS
 ** Vterm
