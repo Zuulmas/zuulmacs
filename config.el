@@ -73,6 +73,11 @@
     "hm" '(view-emacs-news :wk "View Emacs manuel"))
 
 
+  (my-leader-keys
+    "o"  '(:ignore t :wk "Open")
+    "ot" '(vterm-toggle :wk "Open vterm"))
+
+
 
 )
 
@@ -142,3 +147,31 @@
 
 ;; C/C++ specific
 ;; clangd is auto-detected by lsp-mode, no extra config usually needed
+
+(use-package vterm
+  :ensure t)
+
+(add-hook 'vterm-mode-hook (lambda () (display-line-numbers-mode -1)))
+
+(use-package vterm-toggle
+:ensure t
+  :after vterm
+  :config
+  ;; When running programs in Vterm and in 'normal' mode, make sure that ESC
+  ;; kills the program as it would in most standard terminal programs.
+  (evil-define-key 'normal vterm-mode-map (kbd "<escape>") 'vterm--self-insert)
+  (setq vterm-toggle-fullscreen-p nil)
+  (setq vterm-toggle-scope 'project))
+
+
+(with-eval-after-load 'vterm
+  (add-to-list 'display-buffer-alist
+               '((lambda (buffer-or-name _)
+                   (let ((buffer (get-buffer buffer-or-name)))
+                     (with-current-buffer buffer
+                       (or (equal major-mode 'vterm-mode)
+                           (string-prefix-p vterm-buffer-name (buffer-name buffer))))))
+                 (display-buffer-reuse-window display-buffer-below-selected)
+                 (side . right)
+                 (reusable-frames . visible)
+                 (window-width . 0.4))))
