@@ -1,0 +1,146 @@
+#+TITLE: My GNU Emacs Config
+
+* TABLE OF CONTENTS :toc:
+- [[#load-first][LOAD FIRST]]
+  - [[#gnu-elpa--melpa][GNU ELPA & MELPA]]
+  - [[#evil-mode--collection][EVIL MODE & COLLECTION]]
+  - [[#general-keybinds][GENERAL KEYBINDS]]
+  - [[#which-key][WHICH KEY]]
+- [[#fonts][FONTS]]
+  - [[#setting-the-fonts][Setting the fonts]]
+- [[#gui-tweaks][GUI TWEAKS]]
+  - [[#disable-bar-and-scroll][Disable bar and scroll]]
+  - [[#line-numbers][Line numbers]]
+  - [[#doom-themes][DOOM themes]]
+- [[#org-mode][ORG MODE]]
+  - [[#table-of-contents][Table Of Contents]]
+
+* LOAD FIRST
+** GNU ELPA & MELPA
+#+begin_src emacs-lisp
+
+(require 'package)
+;; Add package archives
+(setq package-archives
+      '(("gnu"    . "https://elpa.gnu.org/packages/")
+        ("nongnu" . "https://elpa.nongnu.org/nongnu/")
+        ("melpa"  . "https://melpa.org/packages/")
+        ;; Optional: use melpa-stable instead of/alongside melpa
+        ;; ("melpa-stable" . "https://stable.melpa.org/packages/")
+        ))
+;; Initialize package system
+(package-initialize)
+
+;; Refresh package contents if this is a fresh setup
+(unless package-archive-contents
+  (package-refresh-contents))
+
+#+end_src
+
+** EVIL MODE & COLLECTION
+#+begin_src emacs-lisp
+
+(use-package evil
+  :ensure t
+  :init
+  (setq evil-want-integration t)
+  (setq evil-want-keybinding nil)
+  :config
+  (evil-mode 1))
+
+(use-package evil-collection
+  :after evil
+  :ensure t
+  :config
+  (evil-collection-init))
+
+#+end_src
+
+
+** GENERAL KEYBINDS
+#+begin_src emacs-lisp
+
+(use-package general
+  :config
+  (general-evil-setup)
+
+  (general-create-definer my-leader-def
+    :states '(normal insert visual emacs)
+    :keymaps 'override
+    :prefix "SPC"
+    :global-prefix "C-SPC") ;; access leader in insert mode
+
+  (my-leader-def
+    "f"  '(:ignore t :wk "files")
+    "ff" '(find-file :wk "find file")
+    "fs" '(save-buffer :wk "save file"))
+
+  (my-leader-def
+    "b"  '(:ignore t :wk "buffers")
+    "bb" '(switch-to-buffer :wk "switch buffer")
+    "bk" '(kill-buffer :wk "kill buffer"))
+
+)
+
+#+end_src
+
+
+** WHICH KEY
+#+begin_src emacs-lisp
+(which-key-mode 1)
+(which-key-setup-side-window-bottom)
+#+end_src
+
+
+* FONTS
+** Setting the fonts
+#+begin_src emacs-lisp
+
+(set-face-attribute 'default nil
+  :font "JetBrainsMono Nerd Font"
+  :height 110
+  :weight 'regular)
+(set-face-attribute 'fixed-pitch nil
+  :font "JetBrainsMono Nerd Font"
+  :height 110
+  :weight 'regular)
+
+#+end_src
+
+
+* GUI TWEAKS
+** Disable bar and scroll
+#+begin_src emacs-lisp
+(menu-bar-mode -1)
+(scroll-bar-mode -1)
+(tool-bar-mode -1)
+#+end_src
+
+** Line numbers
+#+begin_src emacs-lisp
+(global-display-line-numbers-mode 1)
+#+end_src
+
+** DOOM themes
+#+begin_src emacs-lisp
+(use-package doom-themes
+  :ensure t
+  :custom
+  ;; Global settings (defaults)
+  (doom-themes-enable-bold t)   ; if nil, bold is universally disabled
+  (doom-themes-enable-italic t) ; if nil, italics is universally disabled
+  (doom-themes-visual-bell-config)
+  (doom-themes-org-config))
+
+(load-theme 'doom-nord t)
+
+#+end_src
+
+
+* ORG MODE
+** Table Of Contents
+#+begin_src emacs-lisp
+(use-package toc-org
+    :commands toc-org-enable
+    :init (add-hook 'org-mode-hook 'toc-org-enable))
+#+end_src
