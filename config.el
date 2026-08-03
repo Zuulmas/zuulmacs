@@ -85,7 +85,6 @@
     "o p" '(treemacs :wk "Open treemacs"))
 
 
-
 )
 
 (which-key-mode 1)
@@ -208,6 +207,14 @@
                            (string-prefix-p vterm-buffer-name (buffer-name buffer))))))
                  (display-buffer-reuse-window display-buffer-below-selected)
                  (reusable-frames . visible))))
+
+(use-package magit
+  :ensure t)
+
+(use-package diff-hl
+  :ensure t
+  :hook ((prog-mode . diff-hl-mode)
+         (org-mode . diff-hl-mode)))
 
 (use-package treemacs
   :ensure t

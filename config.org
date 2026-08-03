@@ -25,6 +25,9 @@
 - [[#shells-and-terminals][SHELLS AND TERMINALS]]
   - [[#vterm][Vterm]]
   - [[#vterm-toggle][Vterm Toggle]]
+- [[#git][GIT]]
+  - [[#magit][Magit]]
+  - [[#diff-hl][Diff-hl]]
 - [[#treemacs][TREEMACS]]
 
 * LOAD FIRST
@@ -319,6 +322,22 @@
                    (reusable-frames . visible))))
 
 #+end_src
+
+* GIT
+** Magit
+#+begin_src emacs-lisp
+(use-package magit
+  :ensure t)  
+#+end_src
+
+** Diff-hl
+#+begin_src emacs-lisp
+(use-package diff-hl
+  :ensure t
+  :hook ((prog-mode . diff-hl-mode)
+         (org-mode . diff-hl-mode))) 
+#+end_src
+
 
 * TREEMACS
 #+begin_src emacs-lisp
