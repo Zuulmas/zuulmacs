@@ -194,8 +194,6 @@
   (doom-themes-org-config))
 #+end_src
 
-#+RESULTS:
-
 ** Transparency
 #+begin_src emacs-lisp
 (add-to-list 'default-frame-alist '(alpha-background . 90))
@@ -223,11 +221,13 @@
 
 ** Other stuff
 #+begin_src emacs-lisp
-(setq use-file-dialog nil)   ;; No file dialog
-(setq use-dialog-box nil)    ;; No dialog box
-(setq pop-up-windows nil)    ;; No popup windows
-(setq make-backup-files nil) ;; no ~ backup files
-(setq auto-save-default nil) ;; no #...# auto-save files
+  (setq use-file-dialog nil)   ;; No file dialog
+  (setq use-dialog-box nil)    ;; No dialog box 
+  (setq pop-up-windows nil)    ;; No popup windows
+  (setq make-backup-files nil) ;; No ~ backup files
+  (setq auto-save-default nil) ;; No #...# auto-save files
+  
+  (electric-pair-mode 1)       ;; Inserts matching closing characters
 #+end_src
 
 * ORG MODE
@@ -468,3 +468,4 @@
 
   
 #+end_src
+

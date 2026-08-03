@@ -139,10 +139,12 @@
   (dashboard-setup-startup-hook))
 
 (setq use-file-dialog nil)   ;; No file dialog
-(setq use-dialog-box nil)    ;; No dialog box
+(setq use-dialog-box nil)    ;; No dialog box 
 (setq pop-up-windows nil)    ;; No popup windows
-(setq make-backup-files nil) ;; no ~ backup files
-(setq auto-save-default nil) ;; no #...# auto-save files
+(setq make-backup-files nil) ;; No ~ backup files
+(setq auto-save-default nil) ;; No #...# auto-save files
+
+(electric-pair-mode 1)       ;; Inserts matching closing characters
 
 (use-package toc-org
   :ensure t
