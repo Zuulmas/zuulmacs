@@ -92,39 +92,39 @@
 
   (my-leader-keys
     "b"  '(:ignore t :wk "buffers")
-    "bb" '(switch-to-buffer :wk "Switch buffer")
-    "bk" '(kill-buffer :wk "Kill buffer")
-    "bp" '(previous-buffer :wk "Previous buffer"))
+    "b b" '(switch-to-buffer :wk "Switch buffer")
+    "b k" '(kill-buffer :wk "Kill buffer")
+    "b p" '(previous-buffer :wk "Previous buffer"))
 
   (my-leader-keys
     "d"  '(:ignore t :wk "Dired")
-    "dd" '(dired :wk "open dired"))
+    "d d" '(dired :wk "open dired"))
 
   (my-leader-keys
     "w"  '(:ignore t :wk "Windows")
-    "ws" '(evil-window-split :wk "Horizontal split window")
-    "wv" '(evil-window-vsplit :wk "Vertical split window")
-    "wh" '(evil-window-left :wk "Window left")
-    "wj" '(evil-window-down :wk "Window down")
-    "wk" '(evil-window-up :wk "Window up")
-    "wl" '(evil-window-right :wk "Window right")
-    "ww" '(evil-window-next :wk "Goto next window")
-    "wq" '(evil-window-delete :wk "Delete window"))
+    "w s" '(evil-window-split :wk "Horizontal split window")
+    "w v" '(evil-window-vsplit :wk "Vertical split window")
+    "w h" '(evil-window-left :wk "Window left")
+    "w j" '(evil-window-down :wk "Window down")
+    "w k" '(evil-window-up :wk "Window up")
+    "w l" '(evil-window-right :wk "Window right")
+    "w w" '(evil-window-next :wk "Goto next window")
+    "w q" '(evil-window-delete :wk "Delete window"))
 
   (my-leader-keys
     "q"  '(:ignore t :wk "Quit")
-    "qq" '(save-buffers-kill-terminal :wk "Quit Emacs"))
+    "q q" '(save-buffers-kill-terminal :wk "Quit Emacs"))
 
 
   (my-leader-keys
     "h"  '(:ignore t :wk "Help")
-    "ha" '(about-emacs :wk "About Emacs")
-    "hm" '(view-emacs-news :wk "View Emacs manuel"))
+    "h a" '(about-emacs :wk "About Emacs")
+    "h m" '(view-emacs-news :wk "View Emacs manuel"))
 
 
   (my-leader-keys
     "o"  '(:ignore t :wk "Open")
-    "ot" '(vterm-toggle :wk "Open vterm"))
+    "o t" '(vterm-toggle :wk "Open vterm"))
 
 
 
