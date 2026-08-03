@@ -216,7 +216,8 @@
  :hook ((prog-mode . diff-hl-mode)
         (org-mode . diff-hl-mode)
         (magit-pre-refresh . diff-hl-magit-pre-refresh)
-        (magit-post-refresh . diff-hl-magit-post-refresh)))
+        (magit-post-refresh . diff-hl-magit-post-refresh)
+	 (focus-in-hook . diff-hl-update)))
 
 (use-package treemacs
   :ensure t
