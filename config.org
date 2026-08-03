@@ -332,10 +332,12 @@
 
 ** Diff-hl
 #+begin_src emacs-lisp
-(use-package diff-hl
+ (use-package diff-hl
   :ensure t
   :hook ((prog-mode . diff-hl-mode)
-         (org-mode . diff-hl-mode))) 
+         (org-mode . diff-hl-mode)
+         (magit-pre-refresh . diff-hl-magit-pre-refresh)
+         (magit-post-refresh . diff-hl-magit-post-refresh)))
 #+end_src
 
 

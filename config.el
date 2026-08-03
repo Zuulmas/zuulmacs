@@ -212,9 +212,11 @@
   :ensure t)
 
 (use-package diff-hl
-  :ensure t
-  :hook ((prog-mode . diff-hl-mode)
-         (org-mode . diff-hl-mode)))
+ :ensure t
+ :hook ((prog-mode . diff-hl-mode)
+        (org-mode . diff-hl-mode)
+        (magit-pre-refresh . diff-hl-magit-pre-refresh)
+        (magit-post-refresh . diff-hl-magit-post-refresh)))
 
 (use-package treemacs
   :ensure t
