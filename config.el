@@ -48,17 +48,17 @@
     "fs" '(save-buffer :wk "Save file"))
 
   (my-leader-keys
-    "b"  '(:ignore t :wk "buffers")
+    "b"   '(:ignore t :wk "buffers")
     "b b" '(switch-to-buffer :wk "Switch buffer")
     "b k" '(kill-buffer :wk "Kill buffer")
     "b p" '(previous-buffer :wk "Previous buffer"))
 
   (my-leader-keys
-    "d"  '(:ignore t :wk "Dired")
+    "d"   '(:ignore t :wk "Dired")
     "d d" '(dired :wk "open dired"))
 
   (my-leader-keys
-    "w"  '(:ignore t :wk "Windows")
+    "w"   '(:ignore t :wk "Windows")
     "w s" '(evil-window-split :wk "Horizontal split window")
     "w v" '(evil-window-vsplit :wk "Vertical split window")
     "w h" '(evil-window-left :wk "Window left")
@@ -69,21 +69,24 @@
     "w q" '(evil-window-delete :wk "Delete window"))
 
   (my-leader-keys
-    "q"  '(:ignore t :wk "Quit")
+    "q"   '(:ignore t :wk "Quit")
     "q q" '(save-buffers-kill-terminal :wk "Quit Emacs"))
 
 
   (my-leader-keys
-    "h"  '(:ignore t :wk "Help")
+    "h"   '(:ignore t :wk "Help")
     "h a" '(about-emacs :wk "About Emacs")
     "h m" '(view-emacs-news :wk "View Emacs manuel"))
 
 
   (my-leader-keys
-    "o"  '(:ignore t :wk "Open")
+    "o"   '(:ignore t :wk "Open")
     "o t" '(vterm-toggle :wk "Open vterm")
     "o p" '(treemacs :wk "Open treemacs"))
 
+  (my-leader-keys
+    "g"   '(:ignore t :wk "Git")
+    "g s" '(magit-status :wk "Magit status"))
 
 )
 
