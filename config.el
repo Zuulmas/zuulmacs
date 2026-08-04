@@ -152,6 +152,8 @@
 
 (setq org-hide-leading-stars t)
 
+(setq org-startup-indented t)
+
 (use-package pdf-tools
   :ensure t
   :defer t

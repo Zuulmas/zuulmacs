@@ -19,6 +19,7 @@
 - [[#org-mode][ORG MODE]]
   - [[#table-of-contents][Table Of Contents]]
   - [[#hide-leading-stars][Hide leading stars]]
+  - [[#indented][Indented]]
 - [[#pdfs][PDFs]]
 - [[#flycheck][FLYCHECK]]
 - [[#company][COMPANY]]
@@ -243,7 +244,12 @@
 #+begin_src emacs-lisp
 (setq org-hide-leading-stars t)  
 #+end_src
-    
+
+** Indented
+#+begin_src emacs-lisp
+(setq org-startup-indented t)
+#+end_src
+
 * PDFs
 #+begin_src emacs-lisp
 (use-package pdf-tools
