@@ -82,7 +82,7 @@
   (my-leader-keys
     "o"   '(:ignore t :wk "Open")
     "o t" '(vterm-toggle :wk "Open vterm")
-    "o p" '(treemacs :wk "Open treemacs"))
+    "o p" '(treemacs-toggle :wk "Open treemacs"))
 
   (my-leader-keys
     "g"   '(:ignore t :wk "Git")
@@ -342,3 +342,10 @@
   :after (treemacs)
   :ensure t
   :config (treemacs-set-scope-type 'Tabs))
+
+
+(defun treemacs-toggle () ;; Toggle treemacs. If open close it
+  (require 'treemacs)
+  (if (treemacs-get-local-window)
+      (delete-window (treemacs-get-local-window))
+    (treemacs-add-and-display-current-project-exclusively)))
