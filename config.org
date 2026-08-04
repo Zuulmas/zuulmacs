@@ -3,7 +3,6 @@
 * TABLE OF CONTENTS :toc:
 - [[#load-first][LOAD FIRST]]
   - [[#gnu-elpa--melpa][GNU ELPA & MELPA]]
-  - [[#evil-mode--collection][EVIL MODE & COLLECTION]]
   - [[#keybinds][KEYBINDS]]
   - [[#which-key][WHICH KEY]]
 - [[#fonts][FONTS]]
@@ -54,113 +53,21 @@
 
 #+end_src
 
-** EVIL MODE & COLLECTION
-#+begin_src emacs-lisp
-
-(use-package evil
-  :ensure t
-  :init
-  (setq evil-want-integration t)
-  (setq evil-want-keybinding nil)
-  :config
-  (evil-mode 1))
-
-(use-package evil-collection
-  :after evil
-  :ensure t
-  :config
-  (evil-collection-init))
-
-#+end_src
-
-
 ** KEYBINDS
 #+begin_src emacs-lisp
-(defvar my-leader-map (make-sparse-keymap)
-  "Keymap for leader-key (SPC) commands.")
-
-(evil-define-key '(normal visual) 'global (kbd "SPC") my-leader-map)
-(evil-define-key 'insert 'global (kbd "C-SPC") my-leader-map)
-
-;; M-x
-(define-key my-leader-map (kbd ":") #'execute-extended-command)
-(which-key-add-key-based-replacements "SPC :" "M-x")
-
-;; Files
-(define-key my-leader-map (kbd "f f") #'find-file)
-(define-key my-leader-map (kbd "f s") #'save-buffer)
-(which-key-add-key-based-replacements
-  "SPC f"   "Files"
-  "SPC f f" "Find file"
-  "SPC f s" "Save file")
-
-;; Buffers
-(define-key my-leader-map (kbd "b b") #'switch-to-buffer)
-(define-key my-leader-map (kbd "b k") #'kill-buffer)
-(define-key my-leader-map (kbd "b p") #'previous-buffer)
-(which-key-add-key-based-replacements
-  "SPC b"   "buffers"
-  "SPC b b" "Switch buffer"
-  "SPC b k" "Kill buffer"
-  "SPC b p" "Previous buffer")
-
-;; Dired
-(define-key my-leader-map (kbd "d d") #'dired)
-(which-key-add-key-based-replacements
-  "SPC d"   "Dired"
-  "SPC d d" "open dired")
-
-;; Windows
-(define-key my-leader-map (kbd "w s") #'evil-window-split)
-(define-key my-leader-map (kbd "w v") #'evil-window-vsplit)
-(define-key my-leader-map (kbd "w h") #'evil-window-left)
-(define-key my-leader-map (kbd "w j") #'evil-window-down)
-(define-key my-leader-map (kbd "w k") #'evil-window-up)
-(define-key my-leader-map (kbd "w l") #'evil-window-right)
-(define-key my-leader-map (kbd "w w") #'evil-window-next)
-(define-key my-leader-map (kbd "w q") #'evil-window-delete)
-(which-key-add-key-based-replacements
-  "SPC w"   "Windows"
-  "SPC w s" "Horizontal split window"
-  "SPC w v" "Vertical split window"
-  "SPC w h" "Window left"
-  "SPC w j" "Window down"
-  "SPC w k" "Window up"
-  "SPC w l" "Window right"
-  "SPC w w" "Goto next window"
-  "SPC w q" "Delete window")
-
-;; Quit
-(define-key my-leader-map (kbd "q q") #'save-buffers-kill-terminal)
-(which-key-add-key-based-replacements
-  "SPC q"   "Quit"
-  "SPC q q" "Quit Emacs")
-
-;; Help
-(define-key my-leader-map (kbd "h a") #'about-emacs)
-(define-key my-leader-map (kbd "h m") #'view-emacs-news)
-(which-key-add-key-based-replacements
-  "SPC h"   "Help"
-  "SPC h a" "About Emacs"
-  "SPC h m" "View Emacs manuel")
-
-;; Open
-(define-key my-leader-map (kbd "o t") #'vterm-toggle)
-(define-key my-leader-map (kbd "o p") #'treemacs-toggle)
-(which-key-add-key-based-replacements
-  "SPC o"   "Open"
-  "SPC o t" "Open vterm"
-  "SPC o p" "Open treemacs")
-
-;; Git
-(define-key my-leader-map (kbd "g s") #'magit-status)
-(which-key-add-key-based-replacements
-  "SPC g"   "Git"
-  "SPC g s" "Magit status")
-
   
-#+end_src
+  ;; Shift+arrow, to move between windows
+  (windmove-default-keybindings)
 
+  ;; Open  -- these commands have no default Emacs binding, added under
+  ;; the user-reserved C-c prefix
+  (global-set-key (kbd "C-c t") #'vterm-toggle)
+  (global-set-key (kbd "C-c p") #'treemacs-toggle)
+
+  ;; Git   -- Magit has no default Emacs binding either
+  (global-set-key (kbd "C-c g") #'magit-status)
+
+#+end_src
 
 ** WHICH KEY
 #+begin_src emacs-lisp
@@ -339,9 +246,6 @@
   :ensure t
     :after vterm
     :config
-    ;; When running programs in Vterm and in 'normal' mode, make sure that ESC
-    ;; kills the program as it would in most standard terminal programs.
-    (evil-define-key 'normal vterm-mode-map (kbd "<escape>") 'vterm--self-insert)
     (setq vterm-toggle-fullscreen-p nil)
     (setq vterm-toggle-scope 'project))
 
@@ -471,10 +375,6 @@
           ("C-x t B"   . treemacs-bookmark)
           ("C-x t C-t" . treemacs-find-file)
           ("C-x t M-t" . treemacs-find-tag)))
-
-  (use-package treemacs-evil
-    :after (treemacs evil)
-    :ensure t)
 
   (use-package treemacs-projectile
     :after (treemacs projectile)
