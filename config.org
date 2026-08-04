@@ -18,6 +18,7 @@
   - [[#other-stuff][Other stuff]]
 - [[#org-mode][ORG MODE]]
   - [[#table-of-contents][Table Of Contents]]
+  - [[#hide-leading-stars][Hide leading stars]]
 - [[#pdfs][PDFs]]
 - [[#flycheck][FLYCHECK]]
 - [[#company][COMPANY]]
@@ -238,6 +239,11 @@
   :hook (org-mode . toc-org-enable))
 #+end_src
 
+** Hide leading stars
+#+begin_src emacs-lisp
+(setq org-hide-leading-stars t)  
+#+end_src
+    
 * PDFs
 #+begin_src emacs-lisp
 (use-package pdf-tools

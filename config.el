@@ -150,6 +150,8 @@
   :ensure t
   :hook (org-mode . toc-org-enable))
 
+(setq org-hide-leading-stars t)
+
 (use-package pdf-tools
   :ensure t
   :defer t
@@ -345,6 +347,7 @@
 
 
 (defun treemacs-toggle () ;; Toggle treemacs. If open close it
+  (interactive)
   (require 'treemacs)
   (if (treemacs-get-local-window)
       (delete-window (treemacs-get-local-window))
