@@ -149,13 +149,14 @@
 
 ** Other stuff
 #+begin_src emacs-lisp
-  (setq use-file-dialog nil)   ;; No file dialog
-  (setq use-dialog-box nil)    ;; No dialog box 
-  (setq pop-up-windows nil)    ;; No popup windows
-  (setq make-backup-files nil) ;; No ~ backup files
-  (setq auto-save-default nil) ;; No #...# auto-save files
-  
-  (electric-pair-mode 1)       ;; Inserts matching closing characters
+  (setq use-file-dialog nil)        ;; No file dialog
+  (setq use-dialog-box nil)         ;; No dialog box 
+  (setq pop-up-windows nil)         ;; No popup windows
+  (setq make-backup-files nil)      ;; No ~ backup files
+  (setq auto-save-default nil       ;; No #...# auto-save files
+  (setq-default cursor-type 'bar)   ;; Fix text cursor 
+      
+  (electric-pair-mode 1)            ;; Inserts matching closing characters
 #+end_src
 
 * ORG MODE
