@@ -28,67 +28,87 @@
   :config
   (evil-collection-init))
 
-(use-package general
-  :ensure t
-  :config
-  (general-evil-setup)
+(defvar my-leader-map (make-sparse-keymap)
+  "Keymap for leader-key (SPC) commands.")
 
-  (general-create-definer my-leader-keys
-    :states '(normal insert visual emacs)
-    :keymaps 'override
-    :prefix "SPC"
-    :global-prefix "C-SPC") ;; access leader in insert mode
+(evil-define-key '(normal visual) 'global (kbd "SPC") my-leader-map)
+(evil-define-key 'insert 'global (kbd "C-SPC") my-leader-map)
 
-  (my-leader-keys
-    ":" '(execute-extended-command :wk "M-x"))
+;; M-x
+(define-key my-leader-map (kbd ":") #'execute-extended-command)
+(which-key-add-key-based-replacements "SPC :" "M-x")
 
-  (my-leader-keys
-    "f"  '(:ignore t :wk "Files")
-    "ff" '(find-file :wk "Find file")
-    "fs" '(save-buffer :wk "Save file"))
+;; Files
+(define-key my-leader-map (kbd "f f") #'find-file)
+(define-key my-leader-map (kbd "f s") #'save-buffer)
+(which-key-add-key-based-replacements
+  "SPC f"   "Files"
+  "SPC f f" "Find file"
+  "SPC f s" "Save file")
 
-  (my-leader-keys
-    "b"   '(:ignore t :wk "buffers")
-    "b b" '(switch-to-buffer :wk "Switch buffer")
-    "b k" '(kill-buffer :wk "Kill buffer")
-    "b p" '(previous-buffer :wk "Previous buffer"))
+;; Buffers
+(define-key my-leader-map (kbd "b b") #'switch-to-buffer)
+(define-key my-leader-map (kbd "b k") #'kill-buffer)
+(define-key my-leader-map (kbd "b p") #'previous-buffer)
+(which-key-add-key-based-replacements
+  "SPC b"   "buffers"
+  "SPC b b" "Switch buffer"
+  "SPC b k" "Kill buffer"
+  "SPC b p" "Previous buffer")
 
-  (my-leader-keys
-    "d"   '(:ignore t :wk "Dired")
-    "d d" '(dired :wk "open dired"))
+;; Dired
+(define-key my-leader-map (kbd "d d") #'dired)
+(which-key-add-key-based-replacements
+  "SPC d"   "Dired"
+  "SPC d d" "open dired")
 
-  (my-leader-keys
-    "w"   '(:ignore t :wk "Windows")
-    "w s" '(evil-window-split :wk "Horizontal split window")
-    "w v" '(evil-window-vsplit :wk "Vertical split window")
-    "w h" '(evil-window-left :wk "Window left")
-    "w j" '(evil-window-down :wk "Window down")
-    "w k" '(evil-window-up :wk "Window up")
-    "w l" '(evil-window-right :wk "Window right")
-    "w w" '(evil-window-next :wk "Goto next window")
-    "w q" '(evil-window-delete :wk "Delete window"))
+;; Windows
+(define-key my-leader-map (kbd "w s") #'evil-window-split)
+(define-key my-leader-map (kbd "w v") #'evil-window-vsplit)
+(define-key my-leader-map (kbd "w h") #'evil-window-left)
+(define-key my-leader-map (kbd "w j") #'evil-window-down)
+(define-key my-leader-map (kbd "w k") #'evil-window-up)
+(define-key my-leader-map (kbd "w l") #'evil-window-right)
+(define-key my-leader-map (kbd "w w") #'evil-window-next)
+(define-key my-leader-map (kbd "w q") #'evil-window-delete)
+(which-key-add-key-based-replacements
+  "SPC w"   "Windows"
+  "SPC w s" "Horizontal split window"
+  "SPC w v" "Vertical split window"
+  "SPC w h" "Window left"
+  "SPC w j" "Window down"
+  "SPC w k" "Window up"
+  "SPC w l" "Window right"
+  "SPC w w" "Goto next window"
+  "SPC w q" "Delete window")
 
-  (my-leader-keys
-    "q"   '(:ignore t :wk "Quit")
-    "q q" '(save-buffers-kill-terminal :wk "Quit Emacs"))
+;; Quit
+(define-key my-leader-map (kbd "q q") #'save-buffers-kill-terminal)
+(which-key-add-key-based-replacements
+  "SPC q"   "Quit"
+  "SPC q q" "Quit Emacs")
 
+;; Help
+(define-key my-leader-map (kbd "h a") #'about-emacs)
+(define-key my-leader-map (kbd "h m") #'view-emacs-news)
+(which-key-add-key-based-replacements
+  "SPC h"   "Help"
+  "SPC h a" "About Emacs"
+  "SPC h m" "View Emacs manuel")
 
-  (my-leader-keys
-    "h"   '(:ignore t :wk "Help")
-    "h a" '(about-emacs :wk "About Emacs")
-    "h m" '(view-emacs-news :wk "View Emacs manuel"))
+;; Open
+(define-key my-leader-map (kbd "o t") #'vterm-toggle)
+(define-key my-leader-map (kbd "o p") #'treemacs-toggle)
+(which-key-add-key-based-replacements
+  "SPC o"   "Open"
+  "SPC o t" "Open vterm"
+  "SPC o p" "Open treemacs")
 
-
-  (my-leader-keys
-    "o"   '(:ignore t :wk "Open")
-    "o t" '(vterm-toggle :wk "Open vterm")
-    "o p" '(treemacs-toggle :wk "Open treemacs"))
-
-  (my-leader-keys
-    "g"   '(:ignore t :wk "Git")
-    "g s" '(magit-status :wk "Magit status"))
-
-)
+;; Git
+(define-key my-leader-map (kbd "g s") #'magit-status)
+(which-key-add-key-based-replacements
+  "SPC g"   "Git"
+  "SPC g s" "Magit status")
 
 (which-key-mode 1)
 (which-key-setup-side-window-bottom)
