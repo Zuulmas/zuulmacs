@@ -59,12 +59,11 @@
   ;; Shift+arrow, to move between windows
   (windmove-default-keybindings)
 
-  ;; Open  -- these commands have no default Emacs binding, added under
-  ;; the user-reserved C-c prefix
+  ;; Toggle
   (global-set-key (kbd "C-c t") #'vterm-toggle)
   (global-set-key (kbd "C-c p") #'treemacs-toggle)
 
-  ;; Git   -- Magit has no default Emacs binding either
+  ;; Magit -- More to be added
   (global-set-key (kbd "C-c g") #'magit-status)
 
 #+end_src
