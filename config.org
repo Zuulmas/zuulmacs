@@ -3,8 +3,7 @@
 * TABLE OF CONTENTS :toc:
 - [[#load-first][LOAD FIRST]]
   - [[#gnu-elpa--melpa][GNU ELPA & MELPA]]
-  - [[#evil-mode--collection][EVIL MODE & COLLECTION]]
-  - [[#general-keybinds][GENERAL KEYBINDS]]
+  - [[#keybinds][KEYBINDS]]
   - [[#which-key][WHICH KEY]]
 - [[#fonts][FONTS]]
   - [[#setting-the-fonts][Setting the fonts]]
@@ -54,93 +53,20 @@
 
 #+end_src
 
-** EVIL MODE & COLLECTION
+** KEYBINDS
 #+begin_src emacs-lisp
+  
+  ;; Shift+arrow, to move between windows
+  (windmove-default-keybindings)
 
-(use-package evil
-  :ensure t
-  :init
-  (setq evil-want-integration t)
-  (setq evil-want-keybinding nil)
-  :config
-  (evil-mode 1))
+  ;; Toggle
+  (global-set-key (kbd "C-c t") #'vterm-toggle)
+  (global-set-key (kbd "C-c p") #'treemacs-toggle)
 
-(use-package evil-collection
-  :after evil
-  :ensure t
-  :config
-  (evil-collection-init))
+  ;; Magit -- More to be added
+  (global-set-key (kbd "C-c g") #'magit-status)
 
 #+end_src
-
-
-** GENERAL KEYBINDS
-#+begin_src emacs-lisp
-
-  (use-package general
-    :ensure t
-    :config
-    (general-evil-setup)
-
-    (general-create-definer my-leader-keys
-      :states '(normal insert visual emacs)
-      :keymaps 'override
-      :prefix "SPC"
-      :global-prefix "C-SPC") ;; access leader in insert mode
-
-    (my-leader-keys
-      ":" '(execute-extended-command :wk "M-x"))
-
-    (my-leader-keys
-      "f"  '(:ignore t :wk "Files")
-      "ff" '(find-file :wk "Find file")
-      "fs" '(save-buffer :wk "Save file"))
-
-    (my-leader-keys
-      "b"   '(:ignore t :wk "buffers")
-      "b b" '(switch-to-buffer :wk "Switch buffer")
-      "b k" '(kill-buffer :wk "Kill buffer")
-      "b p" '(previous-buffer :wk "Previous buffer"))
-
-    (my-leader-keys
-      "d"   '(:ignore t :wk "Dired")
-      "d d" '(dired :wk "open dired"))
-
-    (my-leader-keys
-      "w"   '(:ignore t :wk "Windows")
-      "w s" '(evil-window-split :wk "Horizontal split window")
-      "w v" '(evil-window-vsplit :wk "Vertical split window")
-      "w h" '(evil-window-left :wk "Window left")
-      "w j" '(evil-window-down :wk "Window down")
-      "w k" '(evil-window-up :wk "Window up")
-      "w l" '(evil-window-right :wk "Window right")
-      "w w" '(evil-window-next :wk "Goto next window")
-      "w q" '(evil-window-delete :wk "Delete window"))
-
-    (my-leader-keys
-      "q"   '(:ignore t :wk "Quit")
-      "q q" '(save-buffers-kill-terminal :wk "Quit Emacs"))
-
-
-    (my-leader-keys
-      "h"   '(:ignore t :wk "Help")
-      "h a" '(about-emacs :wk "About Emacs")
-      "h m" '(view-emacs-news :wk "View Emacs manuel"))
-
-
-    (my-leader-keys
-      "o"   '(:ignore t :wk "Open")
-      "o t" '(vterm-toggle :wk "Open vterm")
-      "o p" '(treemacs-toggle :wk "Open treemacs"))
-
-    (my-leader-keys
-      "g"   '(:ignore t :wk "Git")
-      "g s" '(magit-status :wk "Magit status"))
-
-  )
-
-#+end_src
-
 
 ** WHICH KEY
 #+begin_src emacs-lisp
@@ -319,9 +245,6 @@
   :ensure t
     :after vterm
     :config
-    ;; When running programs in Vterm and in 'normal' mode, make sure that ESC
-    ;; kills the program as it would in most standard terminal programs.
-    (evil-define-key 'normal vterm-mode-map (kbd "<escape>") 'vterm--self-insert)
     (setq vterm-toggle-fullscreen-p nil)
     (setq vterm-toggle-scope 'project))
 
@@ -451,10 +374,6 @@
           ("C-x t B"   . treemacs-bookmark)
           ("C-x t C-t" . treemacs-find-file)
           ("C-x t M-t" . treemacs-find-tag)))
-
-  (use-package treemacs-evil
-    :after (treemacs evil)
-    :ensure t)
 
   (use-package treemacs-projectile
     :after (treemacs projectile)
