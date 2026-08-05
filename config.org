@@ -213,24 +213,32 @@
   (global-company-mode t))
 #+end_src
 
+
 * LANGUAGE SUPPORT
+
 #+begin_src emacs-lisp
+  (use-package lua-mode
+    :ensure t)
+#+end_src
 
-;; More language support will be added..
-(use-package lsp-mode
-  :ensure t
-  :init
-  (setq lsp-keymap-prefix "C-c l")
-  :hook
-  ((c-mode c++-mode) . lsp-deferred)
-  :commands lsp lsp-deferred)
+  #+begin_src emacs-lisp
+    (require 'eglot)
 
-(use-package lsp-ui
-  :ensure t
-  :commands lsp-ui-mode
-  :hook (lsp-mode . lsp-ui-mode))
-;; C/C++ specific
-;; clangd is auto-detected by lsp-mode, no extra config usually needed
+    (add-to-list 'eglot-server-programs
+                 '((c++-mode c-mode) . ("clangd")))
+
+    (add-to-list 'eglot-server-programs
+                 '((lua-mode lua-ts-mode) . ("lua-language-server")))
+
+
+
+    (add-hook 'c-mode-hook 'eglot-ensure)
+    (add-hook 'c++-mode-hook 'eglot-ensure)
+    (add-hook 'c-ts-mode-hook 'eglot-ensure)
+    (add-hook 'c++-ts-mode-hook 'eglot-ensure)
+
+    (add-hook 'lua-mode-hook 'eglot-ensure)
+    (add-hook 'lua-ts-mode-hook 'eglot-ensure)
 
 #+end_src
 
