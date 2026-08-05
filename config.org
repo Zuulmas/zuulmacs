@@ -159,6 +159,8 @@
   (setq-default cursor-type 'bar)   ;; Fix text cursor
 
   (electric-pair-mode 1)            ;; Inserts matching closing characters
+  (show-paren-mode 1)               ;; Highlights matching ()
+  
 #+end_src
 
 * ORG MODE
