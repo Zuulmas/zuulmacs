@@ -55,7 +55,7 @@
 
 ** KEYBINDS
 #+begin_src emacs-lisp
-  
+
   ;; Shift+arrow, to move between windows
   (windmove-default-keybindings)
 
@@ -154,8 +154,10 @@
   (setq pop-up-windows nil)         ;; No popup windows
   (setq make-backup-files nil)      ;; No ~ backup files
   (setq auto-save-default nil)      ;; No #...# auto-save files
-  (setq-default cursor-type 'bar)   ;; Fix text cursor 
-      
+
+  (setq-default c-basic-offset 4)   ;; TAB width 4 for C mode
+  (setq-default cursor-type 'bar)   ;; Fix text cursor
+
   (electric-pair-mode 1)            ;; Inserts matching closing characters
 #+end_src
 
