@@ -36,21 +36,21 @@
 ** GNU ELPA & MELPA
 #+begin_src emacs-lisp
 
-(require 'package)
-;; Add package archives
-(setq package-archives
-      '(("gnu"    . "https://elpa.gnu.org/packages/")
-        ("nongnu" . "https://elpa.nongnu.org/nongnu/")
-        ("melpa"  . "https://melpa.org/packages/")
-        ;; Optional: use melpa-stable instead of/alongside melpa
-        ;; ("melpa-stable" . "https://stable.melpa.org/packages/")
-        ))
-;; Initialize package system
-(package-initialize)
+  (require 'package)
+  ;; Add package archives
+  (setq package-archives
+        '(("gnu"    . "https://elpa.gnu.org/packages/")
+          ("nongnu" . "https://elpa.nongnu.org/nongnu/")
+          ("melpa"  . "https://melpa.org/packages/")
+          ;; Optional: use melpa-stable instead of/alongside melpa
+          ;; ("melpa-stable" . "https://stable.melpa.org/packages/")
+          ))
+  ;; Initialize package system
+  (package-initialize)
 
-;; Refresh package contents if this is a fresh setup
-(unless package-archive-contents
-  (package-refresh-contents))
+  ;; Refresh package contents if this is a fresh setup
+  (unless package-archive-contents
+    (package-refresh-contents))
 
 #+end_src
 
@@ -71,8 +71,8 @@
 
 ** WHICH KEY
 #+begin_src emacs-lisp
-(which-key-mode 1)
-(which-key-setup-side-window-bottom)
+  (which-key-mode 1)
+  (which-key-setup-side-window-bottom)
 #+end_src
 
 ** macOS
@@ -87,35 +87,35 @@
   ;; Fix transparency not working on macOS
   (if (eq system-type 'darwin)
       (add-to-list 'default-frame-alist '(alpha . 90)))
-
+  
 #+end_src
 * FONTS
 ** Setting the fonts
 #+begin_src emacs-lisp
 
-(set-face-attribute 'default nil
-  :font "JetBrainsMono Nerd Font"
-  :height 110
-  :weight 'regular)
-(set-face-attribute 'fixed-pitch nil
-  :font "JetBrainsMono Nerd Font"
-  :height 110
-  :weight 'regular)
-
+  (set-face-attribute 'default nil
+      :font "JetBrainsMono Nerd Font"
+      :height 110
+      :weight 'regular)
+    (set-face-attribute 'fixed-pitch nil
+      :font "JetBrainsMono Nerd Font"
+      :height 110
+      :weight 'regular)
+    
 #+end_src
 
 
 * GUI TWEAKS
 ** Disable bar and scroll
 #+begin_src emacs-lisp
-(menu-bar-mode -1)
-(scroll-bar-mode -1)
-(tool-bar-mode -1)
+  (menu-bar-mode -1)
+  (scroll-bar-mode -1)
+  (tool-bar-mode -1)
 #+end_src
 
 ** Line numbers
 #+begin_src emacs-lisp
-(global-display-line-numbers-mode 1)
+  (global-display-line-numbers-mode 1)
 #+end_src
 
 ** Font lock mode
@@ -125,40 +125,39 @@
 
 ** DOOM themes
 #+begin_src emacs-lisp
-(use-package doom-themes
-  :ensure t
-  :init
-  (setq doom-themes-enable-bold t
-        doom-themes-enable-italic t)
-  :config
-  (load-theme 'doom-nord t)
-  (doom-themes-visual-bell-config)
-  (doom-themes-org-config))
+  (use-package doom-themes
+    :ensure t
+    :init
+    (setq doom-themes-enable-bold t
+          doom-themes-enable-italic t)
+    :config
+    (load-theme 'doom-nord t)
+    (doom-themes-visual-bell-config)
+    (doom-themes-org-config))
 #+end_src
 
 ** Transparency
 #+begin_src emacs-lisp
-(add-to-list 'default-frame-alist '(alpha-background . 90))
+  (add-to-list 'default-frame-alist '(alpha-background . 90))
 #+end_src
 
 ** Dashboard
 #+begin_src emacs-lisp
-(use-package dashboard
-  :ensure t
-  :init
-  (setq initial-buffer-choice 'dashboard-open)
-  (setq initial-scratch-message nil)
-  (setq dashboard-set-heading-icons t)
-  (setq dashboard-set-file-icons t)
-  ;;(setq dashboard-startup-banner 'logo) ;; use standard emacs logo as banner
-  (setq dashboard-center-content nil) ;; set to 't' for centered content
-  (setq dashboard-items '((recents . 5)
-                          (projects . 3)))
-  :custom
-  (dashboard-modify-heading-icons '((recents . "file-text")))
-  :config
-  (dashboard-setup-startup-hook))
-
+  (use-package dashboard
+    :ensure t
+    :init
+    (setq initial-buffer-choice 'dashboard-open)
+    (setq initial-scratch-message nil)
+    (setq dashboard-set-heading-icons t)
+    (setq dashboard-set-file-icons t)
+    ;;(setq dashboard-startup-banner 'logo) ;; use standard emacs logo as banner
+    (setq dashboard-center-content nil) ;; set to 't' for centered content
+    (setq dashboard-items '((recents . 5)
+                            (projects . 3)))
+    :custom
+    (dashboard-modify-heading-icons '((recents . "file-text")))
+    :config
+    (dashboard-setup-startup-hook))
 #+end_src
 
 ** Other stuff
@@ -174,57 +173,56 @@
 
   (electric-pair-mode 1)            ;; Inserts matching closing characters
   (show-paren-mode 1)               ;; Highlights matching ()
-  
 #+end_src
 
 * ORG MODE
 ** Table Of Contents
 #+begin_src emacs-lisp
-(use-package toc-org
-  :ensure t
-  :hook (org-mode . toc-org-enable))
+  (use-package toc-org
+    :ensure t
+    :hook (org-mode . toc-org-enable))
 #+end_src
 
 ** Hide leading stars
 #+begin_src emacs-lisp
-(setq org-hide-leading-stars t)  
+  (setq org-hide-leading-stars t)  
 #+end_src
 
 ** Indented
 #+begin_src emacs-lisp
-(setq org-startup-indented t)
+  (setq org-startup-indented t)
 #+end_src
 
 * PDFs
 #+begin_src emacs-lisp
-(use-package pdf-tools
-  :ensure t
-  :defer t
-  :commands (pdf-loader-install)
-  :mode "\\.pdf\\'"
-  :init (pdf-loader-install)
-  :config (add-to-list 'revert-without-query ".pdf"))
+  (use-package pdf-tools
+    :ensure t
+    :defer t
+    :commands (pdf-loader-install)
+    :mode "\\.pdf\\'"
+    :init (pdf-loader-install)
+    :config (add-to-list 'revert-without-query ".pdf"))
 
-(add-hook 'pdf-view-mode-hook #'(lambda () (interactive) (display-line-numbers-mode -1)
-                                                         (blink-cursor-mode -1)))
+  (add-hook 'pdf-view-mode-hook #'(lambda () (interactive) (display-line-numbers-mode -1)
+                                                           (blink-cursor-mode -1)))
 
 #+end_src
 
 
 * FLYCHECK
 #+begin_src emacs-lisp
-(use-package flycheck
-  :ensure t
-  :defer t
-  :init (global-flycheck-mode))
+  (use-package flycheck
+    :ensure t
+    :defer t
+    :init (global-flycheck-mode))
 #+end_src
 
 * COMPANY
 #+begin_src emacs-lisp
-(use-package company
-  :ensure t
-  :config
-  (global-company-mode t))
+  (use-package company
+    :ensure t
+    :config
+    (global-company-mode t))
 #+end_src
 
 
@@ -253,17 +251,16 @@
 
     (add-hook 'lua-mode-hook 'eglot-ensure)
     (add-hook 'lua-ts-mode-hook 'eglot-ensure)
-
 #+end_src
 
 
 * SHELLS AND TERMINALS
 ** Vterm
 #+begin_src emacs-lisp
-(use-package vterm
-  :ensure t)
+  (use-package vterm
+    :ensure t)
 
-(add-hook 'vterm-mode-hook (lambda () (display-line-numbers-mode -1)))
+  (add-hook 'vterm-mode-hook (lambda () (display-line-numbers-mode -1)))
 #+end_src
 
 ** Vterm Toggle
@@ -285,14 +282,13 @@
                              (string-prefix-p vterm-buffer-name (buffer-name buffer))))))
                    (display-buffer-reuse-window display-buffer-below-selected)
                    (reusable-frames . visible))))
-
 #+end_src
 
 * GIT
 ** Magit
 #+begin_src emacs-lisp
-(use-package magit
-  :ensure t)  
+  (use-package magit
+    :ensure t)  
 #+end_src
 
 ** Diff-hl
