@@ -83,6 +83,11 @@
     :ensure t
     :config
     (exec-path-from-shell-initialize))
+
+  ;; Fix transparency not working on macOS
+  (if (eq system-type 'darwin)
+      (add-to-list 'default-frame-alist '(alpha . 90)))
+
 #+end_src
 * FONTS
 ** Setting the fonts
