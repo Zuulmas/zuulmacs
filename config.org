@@ -8,6 +8,7 @@
   - [[#macos][macOS]]
 - [[#fonts][FONTS]]
   - [[#setting-the-fonts][Setting the fonts]]
+  - [[#nerd-icons][Nerd icons]]
 - [[#gui-tweaks][GUI TWEAKS]]
   - [[#disable-bar-and-scroll][Disable bar and scroll]]
   - [[#line-numbers][Line numbers]]
@@ -84,6 +85,7 @@
   (if (eq system-type 'darwin)
       (add-to-list 'default-frame-alist '(alpha . 90)))
 #+end_src
+
 * FONTS
 ** Setting the fonts
 #+begin_src emacs-lisp
@@ -97,6 +99,11 @@
       :weight 'regular)
 #+end_src
 
+** Nerd icons
+#+begin_src emacs-lisp
+  (use-package nerd-icons
+    :ensure t)
+#+end_src
 
 * GUI TWEAKS
 ** Disable bar and scroll
