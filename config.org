@@ -35,7 +35,6 @@
 * LOAD FIRST
 ** GNU ELPA & MELPA
 #+begin_src emacs-lisp
-
   (require 'package)
   ;; Add package archives
   (setq package-archives
@@ -51,12 +50,10 @@
   ;; Refresh package contents if this is a fresh setup
   (unless package-archive-contents
     (package-refresh-contents))
-
 #+end_src
 
 ** KEYBINDS
 #+begin_src emacs-lisp
-
   ;; Shift+arrow, to move between windows
   (windmove-default-keybindings)
 
@@ -66,7 +63,6 @@
 
   ;; Magit -- More to be added
   (global-set-key (kbd "C-c g") #'magit-status)
-
 #+end_src
 
 ** WHICH KEY
@@ -87,12 +83,10 @@
   ;; Fix transparency not working on macOS
   (if (eq system-type 'darwin)
       (add-to-list 'default-frame-alist '(alpha . 90)))
-  
 #+end_src
 * FONTS
 ** Setting the fonts
 #+begin_src emacs-lisp
-
   (set-face-attribute 'default nil
       :font "JetBrainsMono Nerd Font"
       :height 110
@@ -101,7 +95,6 @@
       :font "JetBrainsMono Nerd Font"
       :height 110
       :weight 'regular)
-    
 #+end_src
 
 
@@ -205,7 +198,6 @@
 
   (add-hook 'pdf-view-mode-hook #'(lambda () (interactive) (display-line-numbers-mode -1)
                                                            (blink-cursor-mode -1)))
-
 #+end_src
 
 
@@ -427,6 +419,5 @@
     (if (treemacs-get-local-window)
         (delete-window (treemacs-get-local-window))
       (treemacs-add-and-display-current-project-exclusively)))
-
 #+end_src
 
