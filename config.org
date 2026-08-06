@@ -78,11 +78,10 @@
 ** macOS
 #+begin_src emacs-lisp
   ;; For when i use my Macbook
-
-  (if (eq system-type 'darwin)
-      (use-package exec-path-from-shell
-        :config
-        (exec-path-from-shell-initialize)))
+  (use-package exec-path-from-shell
+    :if (eq system-type 'darwin)
+    :config
+    (exec-path-from-shell-initialize))
 #+end_src
 * FONTS
 ** Setting the fonts
