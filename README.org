@@ -1,2 +1,10 @@
 #+TITLE: Zuulmacs
-My GNU Emacs config, still a work in progress...
+#+DESCRIPTION: My GNU Emacs config
+
+* About
+This is my own customized GNU Emacs configuration.
+You may find it helpful if you are setting up your own GNU Emacs environment.
+
+This is still a work in progess...
+
+
