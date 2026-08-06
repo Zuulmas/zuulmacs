@@ -80,6 +80,7 @@
   ;; For when i use my Macbook
   (use-package exec-path-from-shell
     :if (eq system-type 'darwin)
+    :ensure t
     :config
     (exec-path-from-shell-initialize))
 #+end_src
