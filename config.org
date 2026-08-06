@@ -5,6 +5,7 @@
   - [[#gnu-elpa--melpa][GNU ELPA & MELPA]]
   - [[#keybinds][KEYBINDS]]
   - [[#which-key][WHICH KEY]]
+  - [[#macos][macOS]]
 - [[#fonts][FONTS]]
   - [[#setting-the-fonts][Setting the fonts]]
 - [[#gui-tweaks][GUI TWEAKS]]
@@ -74,7 +75,15 @@
 (which-key-setup-side-window-bottom)
 #+end_src
 
+** macOS
+#+begin_src emacs-lisp
+  ;; For when i use my Macbook
 
+  (if (eq system-type 'darwin)
+      (use-package exec-path-from-shell
+        :config
+        (exec-path-from-shell-initialize)))
+#+end_src
 * FONTS
 ** Setting the fonts
 #+begin_src emacs-lisp
