@@ -168,6 +168,7 @@
   (setq-default c-basic-offset 4)   ;; TAB width 4 for C mode
   (setq-default cursor-type 'bar)   ;; Fix text cursor
 
+  ;; Move customization variables to a separate file and load it
   (setq custom-file (locate-user-emacs-file "custom-vars.el"))
   (load custom-file 'noerror 'nomessage)
 
