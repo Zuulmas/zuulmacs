@@ -163,8 +163,13 @@
 * Other stuff
 #+begin_src emacs-lisp
   (setq use-file-dialog nil)        ;; No file dialog
-  (setq use-dialog-box nil)         ;; No dialog box 
+  (setq use-dialog-box nil)         ;; No dialog box
   (setq pop-up-windows nil)         ;; No popup windows
+
+
+  (setq backup-directory-alist '((".*" . "~/.cache/emacs/saves/")))
+  (setq auto-save-file-name-transforms '((".*" "~/.cache/emacs/saves/" t)))
+
   (setq-default c-basic-offset 4)   ;; TAB width 4 for C mode
   (setq-default cursor-type 'bar)   ;; Fix text cursor
 
