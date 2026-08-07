@@ -16,7 +16,7 @@
   - [[#doom-themes][DOOM themes]]
   - [[#transparency][Transparency]]
   - [[#dashboard][Dashboard]]
-  - [[#other-stuff][Other stuff]]
+- [[#other-stuff][Other stuff]]
 - [[#org-mode][ORG MODE]]
   - [[#table-of-contents][Table Of Contents]]
   - [[#hide-leading-stars][Hide leading stars]]
@@ -160,16 +160,16 @@
     (dashboard-setup-startup-hook))
 #+end_src
 
-** Other stuff
+* Other stuff
 #+begin_src emacs-lisp
   (setq use-file-dialog nil)        ;; No file dialog
   (setq use-dialog-box nil)         ;; No dialog box 
   (setq pop-up-windows nil)         ;; No popup windows
-  (setq make-backup-files nil)      ;; No ~ backup files
-  (setq auto-save-default nil)      ;; No #...# auto-save files
-
   (setq-default c-basic-offset 4)   ;; TAB width 4 for C mode
   (setq-default cursor-type 'bar)   ;; Fix text cursor
+
+  (setq custom-file (locate-user-emacs-file "custom-vars.el"))
+  (load custom-file 'noerror 'nomessage)
 
   (electric-pair-mode 1)            ;; Inserts matching closing characters
   (show-paren-mode 1)               ;; Highlights matching ()
