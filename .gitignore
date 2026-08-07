@@ -4,3 +4,4 @@ auto-save-list/
 recentf
 .cache
 config.el
+custom-vars.el
