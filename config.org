@@ -175,6 +175,7 @@
 
   (setq backup-directory-alist '((".*" . "~/.cache/emacs/saves/")))
   (setq auto-save-file-name-transforms '((".*" "~/.cache/emacs/saves/" t)))
+  (setq create-lockfiles nil)
 
   (setq-default c-basic-offset 4)   ;; TAB width 4 for C mode
   (setq-default cursor-type 'bar)   ;; Fix text cursor
