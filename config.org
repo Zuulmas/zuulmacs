@@ -32,6 +32,7 @@
   - [[#magit][Magit]]
   - [[#diff-hl][Diff-hl]]
 - [[#treemacs][TREEMACS]]
+- [[#multiple-cursor][MULTIPLE CURSOR]]
 
 * LOAD FIRST
 ** GNU ELPA & MELPA
@@ -59,11 +60,16 @@
   (windmove-default-keybindings)
 
   ;; Toggle
-  (global-set-key (kbd "C-c t") #'vterm-toggle)
-  (global-set-key (kbd "C-c p") #'treemacs-toggle)
+  (global-set-key (kbd "C-c t") 'vterm-toggle)
+  (global-set-key (kbd "C-c p") 'treemacs-toggle)
 
   ;; Magit -- More to be added
-  (global-set-key (kbd "C-c g") #'magit-status)
+  (global-set-key (kbd "C-c g") 'magit-status)
+  
+  ;; Multiple cursors
+  (global-set-key (kbd "C->") 'mc/mark-next-like-this)
+  (global-set-key (kbd "C-<") 'mc/mark-previous-like-this)
+  (global-set-key (kbd "C-c C-<") 'mc/mark-all-like-this)
 #+end_src
 
 ** WHICH KEY
@@ -434,3 +440,8 @@
       (treemacs-add-and-display-current-project-exclusively)))
 #+end_src
 
+* MULTIPLE CURSOR
+#+begin_src emacs-lisp
+  (use-package multiple-cursors
+    :ensure t)
+#+end_src
