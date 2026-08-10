@@ -14,6 +14,7 @@
   - [[#line-numbers][Line numbers]]
   - [[#font-lock-mode][Font lock mode]]
   - [[#doom-themes][DOOM themes]]
+  - [[#doom-modeline][DOOM Modeline]]
   - [[#transparency][Transparency]]
   - [[#dashboard][Dashboard]]
 - [[#dired][DIRED]]
@@ -144,6 +145,13 @@
     (doom-themes-org-config))
 #+end_src
 
+** DOOM Modeline
+#+begin_src emacs-lisp
+  (use-package doom-modeline
+    :ensure t
+    :init (doom-modeline-mode 1))
+#+end_src
+
 ** Transparency
 #+begin_src emacs-lisp
   (add-to-list 'default-frame-alist '(alpha-background . 90))
@@ -255,7 +263,6 @@
 
 
 * LANGUAGE SUPPORT
-
 #+begin_src emacs-lisp
   (use-package lua-mode
     :ensure t)
