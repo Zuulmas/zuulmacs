@@ -182,12 +182,20 @@
   (use-package dired-open
     :ensure t
     :config
-    (setq dired-open-extensions '(("gif" . "imv")
-  				("jpg" . "imv")
-  				("png" . "imv")
-  				("mkv" . "mpv")
-  				("mp4" . "mpv")
-  				("mp3" . "mpv"))))
+    (if (eq system-type 'gnu/linux)
+        (setq dired-open-extensions
+              '(("gif" . "imv")
+                ("jpg" . "imv")
+                ("png" . "imv")
+                ("mkv" . "mpv")
+                ("mp4" . "mpv")
+                ("mp3" . "mpv"))))
+    
+    (if (eq system-type 'darwin)
+        (setq dired-open-extensions
+  	    '(("mkv" . "iina")
+  	      ("mp4" . "iina")
+  	      ("mp3" . "iina")))))
 #+end_src
 
 * Other stuff
