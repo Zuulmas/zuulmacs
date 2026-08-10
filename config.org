@@ -16,6 +16,8 @@
   - [[#doom-themes][DOOM themes]]
   - [[#transparency][Transparency]]
   - [[#dashboard][Dashboard]]
+- [[#dired][DIRED]]
+  - [[#dired-open][Dired Open]]
 - [[#other-stuff][Other stuff]]
 - [[#org-mode][ORG MODE]]
   - [[#table-of-contents][Table Of Contents]]
@@ -164,6 +166,20 @@
     (dashboard-modify-heading-icons '((recents . "file-text")))
     :config
     (dashboard-setup-startup-hook))
+#+end_src
+
+* DIRED
+** Dired Open
+#+begin_src emacs-lisp
+  (use-package dired-open
+    :ensure t
+    :config
+    (setq dired-open-extensions '(("gif" . "imv")
+  				("jpg" . "imv")
+  				("png" . "imv")
+  				("mkv" . "mpv")
+  				("mp4" . "mpv")
+  				("mp3" . "mpv"))))
 #+end_src
 
 * Other stuff
