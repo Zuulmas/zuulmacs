@@ -189,13 +189,15 @@
                 ("png" . "imv")
                 ("mkv" . "mpv")
                 ("mp4" . "mpv")
-                ("mp3" . "mpv"))))
-    
+                ("mp3" . "mpv"))))  
     (if (eq system-type 'darwin)
         (setq dired-open-extensions
-  	    '(("mkv" . "iina")
-  	      ("mp4" . "iina")
-  	      ("mp3" . "iina")))))
+              '(("gif" . "open")
+                ("jpg" . "open")
+                ("png" . "open")
+                ("mkv" . "iina")
+                ("mp4" . "iina")
+                ("mp3" . "iina")))))
 #+end_src
 
 * Other stuff
