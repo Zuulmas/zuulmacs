@@ -16,6 +16,7 @@
   - [[#doom-modeline][DOOM Modeline]]
   - [[#transparency][Transparency]]
   - [[#dashboard][Dashboard]]
+  - [[#macos-gui][macOS GUI]]
 - [[#dired][DIRED]]
   - [[#dired-open][Dired Open]]
 - [[#other-stuff][Other stuff]]
@@ -88,12 +89,6 @@
     :ensure t
     :config
     (exec-path-from-shell-initialize))
-
-  ;; Fix transparency not working on macOS and bigger size
-  (when (eq system-type 'darwin)
-    (add-to-list 'default-frame-alist '(alpha . 90))
-    (add-to-list 'default-frame-alist '(width . 120))
-    (add-to-list 'default-frame-alist '(height . 120)))
 #+end_src
 
 * FONTS
@@ -170,6 +165,15 @@
     (dashboard-modify-heading-icons '((recents . "file-text")))
     :config
     (dashboard-setup-startup-hook))
+#+end_src
+
+** macOS GUI
+#+begin_src emacs-lisp
+  ;; Fix transparency not working on macOS and bigger windows size
+  (when (eq system-type 'darwin)
+    (add-to-list 'default-frame-alist '(alpha . 90))
+    (add-to-list 'default-frame-alist '(width . 120))
+    (add-to-list 'default-frame-alist '(height . 120)))
 #+end_src
 
 * DIRED
