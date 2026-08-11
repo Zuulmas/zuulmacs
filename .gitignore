@@ -5,3 +5,4 @@ recentf
 .cache
 config.el
 custom-vars.el
+tramp
