@@ -206,9 +206,10 @@
            (ext  (and file
                       (not (file-directory-p file))
                       (file-name-extension file)))
-           (prog (and ext (cdr (assoc (downcase ext) my/dired-open-alist)))))
+           (prog (and ext
+                      (cdr (assoc (downcase ext) my/dired-open-alist)))))
       (if prog
-          (start-process prog nil prog file)
+  	(start-process prog nil prog file)
         (dired-find-file))))
 
   (with-eval-after-load 'dired
