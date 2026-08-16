@@ -18,7 +18,7 @@
   - [[#dashboard][Dashboard]]
   - [[#macos-gui][macOS GUI]]
 - [[#dired][DIRED]]
-  - [[#dired-open][Dired Open]]
+  - [[#open-files-with-with-external-programs][Open files with with external programs]]
 - [[#other-stuff][Other stuff]]
 - [[#org-mode][ORG MODE]]
   - [[#table-of-contents][Table Of Contents]]
@@ -60,9 +60,7 @@
 ** KEYBINDS
 #+begin_src emacs-lisp
   ;; Shift+arrow, to move between windows
-  (windmove-default-keybindings)
-
-  ;; Toggle
+  (windmove-default-keybindings)  ;; Toggle
   (global-set-key (kbd "C-c t") 'vterm-toggle)
   (global-set-key (kbd "C-c p") 'treemacs-toggle)
 
@@ -177,27 +175,40 @@
 #+end_src
 
 * DIRED
-** Dired Open
+** Open files with with external programs
 #+begin_src emacs-lisp
-  (use-package dired-open
-    :ensure t
-    :config
-    (if (eq system-type 'gnu/linux)
-        (setq dired-open-extensions
-              '(("gif" . "imv")
-                ("jpg" . "imv")
-                ("png" . "imv")
-                ("mkv" . "mpv")
-                ("mp4" . "mpv")
-                ("mp3" . "mpv"))))  
-    (if (eq system-type 'darwin)
-        (setq dired-open-extensions
-              '(("gif" . "open")
-                ("jpg" . "open")
-                ("png" . "open")
-                ("mkv" . "iina")
-                ("mp4" . "iina")
-                ("mp3" . "iina")))))
+  (defvar my/dired-open-alist
+    (cond
+     ((eq system-type 'gnu/linux)
+      '(("gif" . "imv")
+        ("jpg" . "imv")
+        ("png" . "imv")
+        ("mkv" . "mpv")
+        ("mp4" . "mpv")
+        ("mp3" . "mpv")))
+     ((eq system-type 'darwin)
+      '(("gif" . "open")
+        ("jpg" . "open")
+        ("png" . "open")
+        ("mkv" . "iina")
+        ("mp4" . "iina")
+        ("mp3" . "iina")))))
+
+  ;; Open the file at point in Dired with an external program if its
+  ;; extension is listed in `my/dired-open-alist'
+  (defun my/dired-open ()
+    (interactive)
+    (let* ((file (dired-get-filename nil t))
+           (ext  (and file
+                      (not (file-directory-p file))
+                      (file-name-extension file)))
+           (prog (and ext (cdr (assoc (downcase ext) my/dired-open-alist)))))
+      (if prog
+          (start-process prog nil prog file)
+        (dired-find-file))))
+
+  (with-eval-after-load 'dired
+    (define-key dired-mode-map (kbd "RET") 'my/dired-open))
 #+end_src
 
 * Other stuff
