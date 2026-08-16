@@ -36,6 +36,7 @@
   - [[#diff-hl][Diff-hl]]
 - [[#treemacs][TREEMACS]]
 - [[#multiple-cursor][MULTIPLE CURSOR]]
+- [[#reload-config][RELOAD CONFIG]]
 
 * LOAD FIRST
 ** GNU ELPA & MELPA
@@ -66,11 +67,14 @@
 
   ;; Magit -- More to be added
   (global-set-key (kbd "C-c g") 'magit-status)
-  
+
   ;; Multiple cursors
   (global-set-key (kbd "C->") 'mc/mark-next-like-this)
   (global-set-key (kbd "C-<") 'mc/mark-previous-like-this)
   (global-set-key (kbd "C-c C-<") 'mc/mark-all-like-this)
+
+  ;; Reload config
+  (global-set-key (kbd "C-c r") 'my/reload-config)
 #+end_src
 
 ** WHICH KEY
@@ -490,3 +494,16 @@
   (use-package multiple-cursors
     :ensure t)
 #+end_src
+
+* RELOAD CONFIG
+#+begin_src emacs-lisp
+  ;; Reloads GNU Emacs config file
+  (defun my/reload-config ()
+    (interactive)
+    (let ((config user-init-file))
+      (if (file-exists-p config)
+  	(and (load-file config)
+  	     (message "Config has loaded"))
+        (message "No config file found"))))
+#+end_src
+
