@@ -1,4 +1,4 @@
-;;; init.el --- My GNU Emacs init -*- lexical-binding: t; -*-
+;;; init.el --- Erik Nordstrand (Zuulmas) GNU Emacs init -*- lexical-binding: t; -*-
 
 (org-babel-load-file
  (expand-file-name
