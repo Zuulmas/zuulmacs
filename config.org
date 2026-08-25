@@ -308,6 +308,7 @@
   ;; Handle files added dynamically to an existing Dired buffer.
   (advice-add 'dired-add-entry :after 'my/nerd-icons-dired--new-entry)
 #+end_src
+
 * Other stuff
 #+begin_src emacs-lisp
   (setq use-file-dialog nil)        ;; No file dialog
@@ -362,7 +363,6 @@
                                                            (blink-cursor-mode -1)))
 #+end_src
 
-
 * FLYCHECK
 #+begin_src emacs-lisp
   (use-package flycheck
@@ -378,7 +378,6 @@
     :config
     (global-company-mode t))
 #+end_src
-
 
 * LANGUAGE SUPPORT
 #+begin_src emacs-lisp
@@ -409,7 +408,6 @@
     (add-hook 'python-mode-hook 'eglot-ensure)
     (add-hook 'python-ts-mode-hook 'eglot-ensure)
 #+end_src
-
 
 * SHELLS AND TERMINALS
 ** Vterm
@@ -458,7 +456,6 @@
            (magit-post-refresh . diff-hl-magit-post-refresh)
   	 (focus-in . diff-hl-update)))
 #+end_src
-
 
 * SPEEDBAR
 #+begin_src emacs-lisp
