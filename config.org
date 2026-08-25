@@ -119,11 +119,6 @@
 #+begin_src emacs-lisp
   (use-package nerd-icons
     :ensure t)
-
-  ;; Better icons for dired
-  ;;(use-package treemacs-icons-dired
-  ;;  :hook (dired-mode . treemacs-icons-dired-enable-once)
-  ;;  :ensure t)    
 #+end_src
 
 * GUI TWEAKS
