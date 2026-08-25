@@ -260,9 +260,9 @@
 
           (while (not (eobp))
             (when (dired-move-to-filename nil)
-              (and-let* ((file (dired-get-filename nil t)))
+              (when-let* ((file (dired-get-filename nil t)))
                 (insert (my/nerd-icons-dired--icon file))))
-            (forward-line 1))))
+  	  (forward-line 1))))
 
       ;; Don't make Dired think the buffer was modified.
       (set-buffer-modified-p nil)))
