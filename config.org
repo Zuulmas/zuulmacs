@@ -1,7 +1,7 @@
 #+TITLE: My GNU Emacs Config
 
 #+begin_src emacs-lisp
-  ;;; config.org --- My GNU Emacs config -*- lexical-binding: t; -*-
+  ;;; config.org --- Erik Nordstrand (Zuulmas) GNU Emacs config -*- lexical-binding: t; -*-
 #+end_src
 
 * TABLE OF CONTENTS :toc:
