@@ -42,6 +42,7 @@
 - [[#speedbar][SPEEDBAR]]
 - [[#multiple-cursor][MULTIPLE CURSOR]]
 - [[#reload-config][RELOAD CONFIG]]
+- [[#kill-all-buffers][KILL ALL BUFFERS]]
 
 * LOAD FIRST
 ** GNU ELPA & MELPA
@@ -84,6 +85,9 @@
 
   ;; Open speedbar
   (global-set-key (kbd "C-c p") 'speedbar)
+
+  ;; Kill all buffers
+  (global-set-key (kbd "C-c k a") 'my/kill-buffs)
 #+end_src
 
 ** WHICH KEY
@@ -480,3 +484,13 @@
         (message "No config file found"))))
 #+end_src
 
+* KILL ALL BUFFERS
+#+begin_src emacs-lisp
+  ;; Kill all open buffers (except *Messages* and *Scratch*)
+  (defun my/kill-buffs ()
+    (interactive)
+    (dolist (buf (buffer-list))
+      (if (not (eq buf (current-buffer)))
+  	(kill-buffer buf))))
+#+end_src
+ 
