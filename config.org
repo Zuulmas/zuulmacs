@@ -491,7 +491,7 @@
     (interactive)
     (dolist (buf (buffer-list))
       (unless (eq buf (current-buffer))
-        (kill-buffer buf)))
-    (message "Buffers killed"))
+        (kill-buffer buf)
+        (message "Buffers killed"))))
 #+end_src
  
