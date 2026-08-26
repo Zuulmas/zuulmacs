@@ -29,12 +29,12 @@
   - [[#table-of-contents][Table Of Contents]]
   - [[#hide-leading-stars][Hide leading stars]]
   - [[#indented][Indented]]
-- [[#pdfs][PDFs]]
 - [[#flycheck][FLYCHECK]]
 - [[#company][COMPANY]]
 - [[#language-support][LANGUAGE SUPPORT]]
 - [[#shells][SHELLS]]
   - [[#ansi-shell][ansi-shell]]
+  - [[#eshell][eshell]]
 - [[#git][GIT]]
   - [[#magit][Magit]]
   - [[#diff-hl][Diff-hl]]
@@ -68,8 +68,11 @@
   ;; Shift+arrow, to move between windows
   (windmove-default-keybindings) 
 
-  ;; ansi-term toggle
+  ;; ansi-term
   (global-set-key (kbd "C-c t") 'my/ansi-term-zsh)
+
+  ;; eshell
+  (global-set-key (kbd "C-c e") 'my/toggle-eshell)
 
   ;; Magit -- More to be added
   (global-set-key (kbd "C-c g") 'magit-status)
@@ -348,20 +351,6 @@
   (setq org-startup-indented t)
 #+end_src
 
-* PDFs
-#+begin_src emacs-lisp
-  (use-package pdf-tools
-    :ensure t
-    :defer t
-    :commands (pdf-loader-install)
-    :mode "\\.pdf\\'"
-    :init (pdf-loader-install)
-    :config (add-to-list 'revert-without-query ".pdf"))
-
-  (add-hook 'pdf-view-mode-hook #'(lambda () (interactive) (display-line-numbers-mode -1)
-                                                           (blink-cursor-mode -1)))
-#+end_src
-
 * FLYCHECK
 #+begin_src emacs-lisp
   (use-package flycheck
@@ -413,7 +402,22 @@
 #+begin_src emacs-lisp
   (defun my/ansi-term-zsh ()
     (interactive)
-    (ansi-term "/bin/zsh"))
+    (ansi-term (executable-find "zsh")))
+#+end_src
+
+** eshell
+#+begin_src emacs-lisp
+  (defun my/toggle-eshell ()
+    (interactive)
+    (if (derived-mode-p 'eshell-mode)
+        (previous-buffer)
+      (eshell)))
+
+  (use-package eshell-syntax-highlighting
+    :ensure t
+    :after eshell
+    :config
+    (eshell-syntax-highlighting-global-mode +1))
 #+end_src
 
 * GIT
