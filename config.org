@@ -486,11 +486,12 @@
 
 * KILL ALL BUFFERS
 #+begin_src emacs-lisp
-  ;; Kill all open buffers (except *Messages* and *Scratch*)
+  ;; Kill all open buffers (except *Messages*)
   (defun my/kill-buffs ()
     (interactive)
     (dolist (buf (buffer-list))
-      (if (not (eq buf (current-buffer)))
-  	(kill-buffer buf))))
+      (unless (eq buf (current-buffer))
+        (kill-buffer buf)))
+    (message "Buffers killed"))
 #+end_src
  
