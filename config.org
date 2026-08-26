@@ -248,7 +248,8 @@
       (push path my/nerd-icons-dired--subdirs)
 
       ;; Dired buffers are read-only, so temporarily make them writable.
-      (let ((buffer-read-only nil))
+      (let ((buffer-read-only nil)
+  	  (end (dired-subdir-max)))
         (save-excursion
           (goto-char pos)
           (dired-goto-next-file)
