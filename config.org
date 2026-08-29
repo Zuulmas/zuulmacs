@@ -39,6 +39,8 @@
   - [[#magit][Magit]]
   - [[#diff-hl][Diff-hl]]
 - [[#speedbar][SPEEDBAR]]
+  - [[#speedbar-config][Speedbar config]]
+  - [[#speedbar-icons][Speedbar icons]]
 - [[#multiple-cursor][MULTIPLE CURSOR]]
 - [[#reload-config][RELOAD CONFIG]]
 - [[#kill-all-buffers][KILL ALL BUFFERS]]
@@ -237,79 +239,71 @@
   (require 'dired)
   (require 'nerd-icons)
 
-  ;; Track whether this Dired buffer already has icons.
-  (defvar-local my/nerd-icons-dired--displayed nil)
+  (defvar-local my/nid--displayed nil
+    "Non-nil if this Dired buffer already has icons.")
 
-  ;; Keep track of subdirectories that already have icons.
-  (defvar-local my/nerd-icons-dired--subdirs nil)
+  (defvar-local my/nid--subdirs nil
+    "Subdirectories in this Dired buffer that already have icons.")
 
-  ;; Get the appropriate Nerd Icon for FILE.
-  (defun my/nerd-icons-dired--icon (file)
+  (defun my/nid-icon (file)
+    "Return the appropriate Nerd Icon glyph for FILE."
     (if (file-directory-p file)
         (nerd-icons-icon-for-dir file)
       (nerd-icons-icon-for-file file)))
 
-  ;; Add icons to all entries belonging to a subdirectory.
-  (defun my/nerd-icons-dired--display-subdir (path pos)
-    (unless (member path my/nerd-icons-dired--subdirs)
-      (push path my/nerd-icons-dired--subdirs)
-
-      ;; Dired buffers are read-only, so temporarily make them writable.
+  (defun my/nid-display-subdir (path pos)
+    "Add icons to every entry belonging to the subdirectory PATH.
+  POS is that subdirectory's starting position in `dired-subdir-alist'."
+    (unless (member path my/nid--subdirs)
+      (push path my/nid--subdirs)
       (let ((buffer-read-only nil)
-  	  (end (dired-subdir-max)))
+  	  (end (save-excursion (goto-char pos) (dired-subdir-max))))
         (save-excursion
-          (goto-char pos)
-          (dired-goto-next-file)
-
-          (while (not (eobp))
-            (when (dired-move-to-filename nil)
-              (when-let* ((file (dired-get-filename nil t)))
-                (insert (my/nerd-icons-dired--icon file))))
+  	(goto-char pos)
+  	(dired-goto-next-file)
+  	(while (and (not (eobp)) (< (point) end))
+  	  (when (dired-move-to-filename nil)
+  	    (when-let* ((file (dired-get-filename nil t)))
+  	      (insert (my/nid-icon file))))
   	  (forward-line 1))))
-
-      ;; Don't make Dired think the buffer was modified.
       (set-buffer-modified-p nil)))
 
-  ;; Add icons to the Dired buffer after it has been read.
-  (defun my/nerd-icons-dired--display ()
-    (when (and (display-graphic-p)
-               (not my/nerd-icons-dired--displayed))
-      (setq my/nerd-icons-dired--displayed t)
-
-      ;; dired-subdir-alist contains every directory displayed in the buffer.
+  (defun my/nid-display ()
+    "Add icons to the current Dired buffer after it has been read.
+  Runs once per buffer; every directory in `dired-subdir-alist' is
+  handled via `my/nid-display-subdir'."
+    (when (and (display-graphic-p) (not my/nid--displayed))
+      (setq my/nid--displayed t)
       (dolist (entry dired-subdir-alist)
-        (my/nerd-icons-dired--display-subdir
-         (car entry)
-         (cdr entry)))))
+        (my/nid-display-subdir (car entry) (cdr entry)))))
 
-  ;; Reset the state when Dired is reverted with `g`.
-  (defun my/nerd-icons-dired--reset (&rest _)
-    (setq my/nerd-icons-dired--displayed nil
-          my/nerd-icons-dired--subdirs nil))
+  (defun my/nid-reset (&rest _)
+    "Clear icon-tracking state before Dired reverts (`g')."
+    (setq my/nid--displayed nil
+          my/nid--subdirs nil))
 
-  ;; Add icons when a new subdirectory is inserted with `i`.
-  (defun my/nerd-icons-dired--insert-subdir (&rest args)
+  (defun my/nid-insert-subdir (&rest args)
+    "Add icons when a new subdirectory is inserted (`i').
+  ARGS is whatever `dired-insert-subdir' was called with; its first
+  element is the path of the subdirectory that was just inserted."
     (let* ((path (file-name-as-directory (car args)))
            (pos (cdr (assoc path dired-subdir-alist))))
       (when pos
-        (my/nerd-icons-dired--display-subdir path pos))))
+        (my/nid-display-subdir path pos))))
 
-  ;; Add an icon when Dired adds a new entry.
-  (defun my/nerd-icons-dired--new-entry (file &rest _)
+  (defun my/nid-new-entry (file &rest _)
+    "Add an icon when Dired inserts a single new entry for FILE."
     (let ((buffer-read-only nil))
-      (insert (my/nerd-icons-dired--icon file))))
+      (insert (my/nid-icon file))))
 
   ;; Automatically display icons in every Dired buffer.
-  (add-hook 'dired-after-readin-hook 'my/nerd-icons-dired--display)
-
+  (add-hook 'dired-after-readin-hook 'my/nid-display)
   ;; Handle subdirectories inserted with `i`.
-  (advice-add 'dired-insert-subdir :after 'my/nerd-icons-dired--insert-subdir)
-
+  (advice-add 'dired-insert-subdir :after 'my/nid-insert-subdir)
   ;; Reset our state before Dired refreshes with `g`.
-  (advice-add 'dired-revert :before 'my/nerd-icons-dired--reset)
-
+  (advice-add 'dired-revert :before 'my/nid-reset)
   ;; Handle files added dynamically to an existing Dired buffer.
-  (advice-add 'dired-add-entry :after 'my/nerd-icons-dired--new-entry)
+  (advice-add 'dired-add-entry :after 'my/nid-new-entry)
 #+end_src
 
 * Other stuff
@@ -440,12 +434,17 @@
 #+end_src
 
 * SPEEDBAR
+** Speedbar config
 #+begin_src emacs-lisp
   (if (> emacs-major-version 30)
       (setq speedbar-prefer-window t))
 
   (setq speedbar-use-images nil)
   (setq speedbar-directory-unshown-regexp "^$")
+#+end_src
+
+** Speedbar icons
+#+begin_src emacs-lisp
 #+end_src
 
 * MULTIPLE CURSOR
