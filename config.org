@@ -287,7 +287,7 @@
   ARGS is whatever `dired-insert-subdir' was called with; its first
   element is the path of the subdirectory that was just inserted."
     (let* ((path (file-name-as-directory (car args)))
-           (pos (cdr (assoc path dired-subdir-alist))))
+  	 (pos (cdr (assoc path dired-subdir-alist))))
       (when pos
         (my/nid-display-subdir path pos))))
 
@@ -439,12 +439,71 @@
   (if (> emacs-major-version 30)
       (setq speedbar-prefer-window t))
 
-  (setq speedbar-use-images nil)
+  (setq speedbar-use-images t)
   (setq speedbar-directory-unshown-regexp "^$")
 #+end_src
 
 ** Speedbar icons
 #+begin_src emacs-lisp
+  (require 'speedbar)
+  (require 'nerd-icons)
+
+  (defvar my/sb--item nil
+    "File path (or buffer) for the row currently being rendered.")
+
+  (defun my/sb-render (start length)
+    "Render the Speedbar marker at START with its mapped glyph or icon function."
+    (when speedbar-use-images
+      (let* ((marker (buffer-substring-no-properties start (+ start length)))
+  	   (entry (cdr (assoc marker speedbar-expand-image-button-alist)))
+  	   (glyph (cond
+  		   ((stringp entry) entry)
+  		   ((functionp entry)
+  		    (ignore-errors
+  		      (funcall entry (or my/sb--item (speedbar-line-file))))))))
+        (when glyph
+  	(add-text-properties
+  	 start (+ start length)
+  	 `(display ,glyph face nil rear-nonsticky (display face)))))))
+
+  (defun my/sb--tag-line-advice (orig &rest args)
+    "Bind my/sb--item' to the row's file/buffer before ORIG runs.
+  speedbar-make-tag-line' passes the row label as the 5th arg (index 4)
+  and its click-function as the 6th arg (index 5)."
+    (let* ((label (nth 4 args))
+  	 (my/sb--item
+  	  (cond ((eq (nth 5 args) 'speedbar-buffer-click) (get-buffer label))
+  		((stringp label) (expand-file-name label)))))
+      (apply orig args)))
+
+  (setq speedbar-expand-image-button-alist
+        `(("<+>" . ,(nerd-icons-codicon "nf-cod-folder"))
+  	("<->" . ,(nerd-icons-codicon "nf-cod-folder_opened"))
+  	("< >" . ,(nerd-icons-codicon "nf-cod-folder"))
+  	("[+]" . nerd-icons-icon-for-file)
+  	("[-]" . nerd-icons-icon-for-file)
+  	("[?]" . ,(nerd-icons-codicon "nf-cod-file"))
+  	("[ ]" . ,(nerd-icons-codicon "nf-cod-file"))
+  	("{+}" . ,(nerd-icons-faicon "nf-fa-tags"))
+  	("{-}" . ,(nerd-icons-faicon "nf-fa-tags"))
+  	("<M>" . ,(nerd-icons-codicon "nf-cod-mail"))
+  	("<d>" . ,(nerd-icons-codicon "nf-cod-book"))
+  	("<i>" . ,(nerd-icons-codicon "nf-cod-info"))
+  	(" =>" . ,(nerd-icons-faicon "nf-fa-tag"))
+  	(" +>" . ,(nerd-icons-faicon "nf-fa-tag"))
+  	(" ->" . ,(nerd-icons-faicon "nf-fa-tag"))
+  	(">"   . ,(nerd-icons-faicon "nf-fa-tag"))
+  	("@"   . ,(nerd-icons-faicon "nf-fa-tag"))
+  	("  @" . ,(nerd-icons-faicon "nf-fa-tag"))
+  	("*"   . ,(nerd-icons-devicon "nf-dev-git_branch"))
+  	("#"   . ,(nerd-icons-codicon "nf-cod-file_binary"))
+  	("!"   . ,(nerd-icons-mdicon "nf-md-update"))
+  	("//"  . ,(format "%s " (nerd-icons-mdicon "nf-md-label_outline")))
+  	("%"   . ,(nerd-icons-codicon "nf-cod-lock"))
+  	))
+
+  (advice-add 'speedbar-insert-image-button-maybe :override 'my/sb-render)
+  (advice-add 'speedbar-make-tag-line :around 'my/sb--tag-line-advice)
 #+end_src
 
 * MULTIPLE CURSOR
@@ -455,8 +514,8 @@
 
 * RELOAD CONFIG
 #+begin_src emacs-lisp
-  ;; Reloads GNU Emacs config file
   (defun my/reload-config ()
+    "Reloads GNU Emacs config file"
     (interactive)
     (let ((config user-init-file))
       (if (file-exists-p config)
@@ -467,8 +526,8 @@
 
 * KILL ALL BUFFERS
 #+begin_src emacs-lisp
-  ;; Kill all open buffers (except *Messages*)
   (defun my/kill-buffs ()
+    "Kill all open buffers (except *Messages*)"
     (interactive)
     (dolist (buf (buffer-list))
       (unless (eq buf (current-buffer))
