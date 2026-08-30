@@ -332,10 +332,10 @@
 
 
   ;; Auto-close the compilation window on success
-  (setq compilation-finish-functions
-        (list (lambda (buf status)
-  	      (when (string-match-p "finished" status)
-  		(run-at-time 1 nil 'delete-windows-on buf)))))
+  (add-to-list 'compilation-finish-functions
+  	     (lambda (buf status)
+  	       (when (string-match-p "finished" status)
+  		 (run-at-time 1 nil 'delete-windows-on buf))))
 
   ;; Scroll the compilation buffer to follow output
   (setq compilation-scroll-output t)
