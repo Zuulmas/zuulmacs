@@ -44,6 +44,7 @@
 - [[#multiple-cursor][MULTIPLE CURSOR]]
 - [[#reload-config][RELOAD CONFIG]]
 - [[#kill-all-buffers][KILL ALL BUFFERS]]
+- [[#compile][COMPILE]]
 
 * LOAD FIRST
 ** GNU ELPA & MELPA
@@ -329,16 +330,6 @@
 
   (electric-pair-mode 1)            ;; Inserts matching closing characters
   (show-paren-mode 1)               ;; Highlights matching ()
-
-
-  ;; Auto-close the compilation window on success
-  (add-to-list 'compilation-finish-functions
-  	     (lambda (buf status)
-  	       (when (string-match-p "finished" status)
-  		 (run-at-time 1 nil 'delete-windows-on buf))))
-
-  ;; Scroll the compilation buffer to follow output
-  (setq compilation-scroll-output t)
 #+end_src
 
 * ORG MODE
@@ -548,4 +539,17 @@
         (message "Buffers killed"))))
 #+end_src
 
+* COMPILE
+#+begin_src emacs-lisp
+  ;; Scroll the compilation buffer to follow output
+  (setq compilation-scroll-output t)
 
+  ;; Change prefilled compile command
+  (setq compile-command "")
+
+  ;; Auto-close the compilation window on success
+  (add-to-list 'compilation-finish-functions
+  	     (lambda (buf status)
+  	       (when (string-match-p "finished" status)
+  		 (run-at-time 1 nil 'delete-windows-on buf))))
+#+end_src
