@@ -329,6 +329,16 @@
 
   (electric-pair-mode 1)            ;; Inserts matching closing characters
   (show-paren-mode 1)               ;; Highlights matching ()
+
+
+  ;; Auto-close the compilation window on success
+  (setq compilation-finish-functions
+        (list (lambda (buf status)
+  	      (when (string-match-p "finished" status)
+  		(run-at-time 1 nil 'delete-windows-on buf)))))
+
+  ;; Scroll the compilation buffer to follow output
+  (setq compilation-scroll-output t)
 #+end_src
 
 * ORG MODE
@@ -537,4 +547,5 @@
         (kill-buffer buf)
         (message "Buffers killed"))))
 #+end_src
- 
+
+
