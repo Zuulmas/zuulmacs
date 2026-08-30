@@ -270,7 +270,7 @@
   	(while (and (not (eobp)) (< (point) end))
   	  (when (dired-move-to-filename nil)
   	    (when-let* ((file (dired-get-filename nil t)))
-  	      (insert (my/nid-icon file))))
+  	      (insert (my/nid-icon file) " ")))
   	  (forward-line 1))))
       (set-buffer-modified-p nil)))
 
@@ -300,7 +300,7 @@
   (defun my/nid-new-entry (file &rest _)
     "Add an icon when Dired inserts a single new entry for FILE."
     (let ((buffer-read-only nil))
-      (insert (my/nid-icon file))))
+      (insert (my/nid-icon file) " ")))
 
   ;; Automatically display icons in every Dired buffer.
   (add-hook 'dired-after-readin-hook 'my/nid-display)
@@ -374,30 +374,38 @@
     :ensure t)
 #+end_src
 
-  #+begin_src emacs-lisp
-    (require 'eglot)
+#+begin_src emacs-lisp
+  (require 'eglot)
 
-    (add-to-list 'eglot-server-programs
-                 '((c++-mode c-mode) . ("clangd")))
+  (add-to-list 'eglot-server-programs
+  	     '((c++-mode c-mode) . ("clangd")))
 
-    (add-to-list 'eglot-server-programs
-                 '((lua-mode lua-ts-mode) . ("lua-language-server")))
+  (add-hook 'c-mode-hook 'eglot-ensure)
+  (add-hook 'c++-mode-hook 'eglot-ensure)
+  (add-hook 'c-ts-mode-hook 'eglot-ensure)
+  (add-hook 'c++-ts-mode-hook 'eglot-ensure)
 
-    (add-to-list 'eglot-server-programs
-                 '((python-mode python-ts-mode) . ("basedpyright-langserver" "--stdio")))
+  (add-to-list 'eglot-server-programs
+  	     '((lua-mode lua-ts-mode) . ("lua-language-server")))
 
-    (add-hook 'c-mode-hook 'eglot-ensure)
-    (add-hook 'c++-mode-hook 'eglot-ensure)
-    (add-hook 'c-ts-mode-hook 'eglot-ensure)
-    (add-hook 'c++-ts-mode-hook 'eglot-ensure)
+  (add-hook 'lua-mode-hook 'eglot-ensure)
+  (add-hook 'lua-ts-mode-hook 'eglot-ensure)
 
-    (add-hook 'lua-mode-hook 'eglot-ensure)
-    (add-hook 'lua-ts-mode-hook 'eglot-ensure)
+  (add-to-list 'eglot-server-programs
+  	     '((python-mode python-ts-mode) . ("basedpyright-langserver" "--stdio")))
 
-    (add-hook 'python-mode-hook 'eglot-ensure)
-    (add-hook 'python-ts-mode-hook 'eglot-ensure)
+  (add-hook 'python-mode-hook 'eglot-ensure)
+  (add-hook 'python-ts-mode-hook 'eglot-ensure)
+
+  (add-to-list 'eglot-server-programs
+  	     '((typescript-mode typescript-ts-mode js-mode js-ts-mode) . ("typescript-language-server" "--stdio")))
+
+  (add-hook 'typescript-mode-hook 'eglot-ensure)
+  (add-hook 'typescript-ts-mode-hook 'eglot-ensure)
+  (add-hook 'js-mode-hook 'eglot-ensure)
+  (add-hook 'js-ts-mode-hook 'eglot-ensure)
 #+end_src
-
+  
 * SHELLS
 ** ansi-shell
 #+begin_src emacs-lisp
