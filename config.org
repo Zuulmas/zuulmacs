@@ -116,7 +116,7 @@
   ;; Change cmd to be meta key
   (when (eq system-type 'darwin)
     (setq mac-command-modifier 'meta)
-    (setq mac-left-command-modifier 'none))
+    (setq mac-right-command-modifier 'super))
 #+end_src
 
 * FONTS
