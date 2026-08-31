@@ -399,16 +399,12 @@
 
   (add-to-list 'eglot-server-programs
   	     '(((js-mode :language-id "javascript")
-  		(js-ts-mode :language-id "javascript")
-  		(typescript-mode :language-id "typescript")
-  		(typescript-ts-mode :language-id "typescript")
-  		(tsx-ts-mode :language-id "typescriptreact"))
+  		(js-ts-mode :language-id "javascript"))
   	       . ("deno" "lsp")))
 
-  (add-hook 'typescript-mode-hook 'eglot-ensure)
-  (add-hook 'typescript-ts-mode-hook 'eglot-ensure)
   (add-hook 'js-mode-hook 'eglot-ensure)
   (add-hook 'js-ts-mode-hook 'eglot-ensure)
+
 #+end_src
   
 * SHELLS
