@@ -404,7 +404,6 @@
 
   (add-hook 'js-mode-hook 'eglot-ensure)
   (add-hook 'js-ts-mode-hook 'eglot-ensure)
-
 #+end_src
   
 * SHELLS
