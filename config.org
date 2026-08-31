@@ -115,6 +115,7 @@
 
   ;; Change cmd to be meta key
   (when (eq system-type 'darwin)
+    (setq mac-options-modifier 'nil)
     (setq mac-command-modifier 'meta)
     (setq mac-right-command-modifier 'super))
 #+end_src
