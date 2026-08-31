@@ -112,6 +112,11 @@
       :ensure t
       :config
       (exec-path-from-shell-initialize)))
+
+  ;; Change cmd to be meta key
+  (when (eq system-type 'darwin)
+    (setq mac-command-modifier 'meta)
+    (setq mac-left-command-modifier 'none))
 #+end_src
 
 * FONTS
