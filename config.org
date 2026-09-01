@@ -45,6 +45,7 @@
 - [[#reload-config][RELOAD CONFIG]]
 - [[#kill-all-buffers][KILL ALL BUFFERS]]
 - [[#compile][COMPILE]]
+- [[#sql-indent][SQL INDENT]]
 
 * LOAD FIRST
 ** GNU ELPA & MELPA
@@ -115,7 +116,7 @@
 
   ;; Change cmd to be meta key
   (when (eq system-type 'darwin)
-    (setq mac-options-modifier 'nil)
+    (setq mac-option-modifier 'nil)
     (setq mac-command-modifier 'meta)
     (setq mac-right-command-modifier 'super))
 #+end_src
@@ -206,6 +207,31 @@
     (add-to-list 'default-frame-alist '(alpha . 90))
     (add-to-list 'default-frame-alist '(width . 120))
     (add-to-list 'default-frame-alist '(height . 120)))
+
+
+  (when (eq system-type 'darwin)
+    (defvar my/mac-ui-scale 1.1
+      "Text scale factor applied to UI elements on macOS.")
+    
+    (set-face-attribute 'minibuffer-prompt nil :height my/mac-ui-scale)
+    
+    (add-hook 'minibuffer-setup-hook
+  	    (lambda () (face-remap-add-relative 'default :height my/mac-ui-scale)))
+    
+    (add-hook 'completion-list-mode-hook
+  	    (lambda () (face-remap-add-relative 'default :height my/mac-ui-scale)))
+    
+    (setq max-mini-window-height my/mac-ui-scale)
+    (setq nerd-icons-scale-factor my/mac-ui-scale)
+    
+    (with-eval-after-load 'doom-modeline
+      (setq doom-modeline-height 20))
+    
+    (with-eval-after-load 'doom-themes
+      (custom-theme-set-faces
+       'user
+       `(mode-line ((t (:height ,my/mac-ui-scale))))
+       `(mode-line-inactive ((t (:height ,my/mac-ui-scale)))))))
 #+end_src
 
 * DIRED
@@ -375,11 +401,6 @@
 #+end_src
 
 * LANGUAGE SUPPORT
-#+begin_src emacs-lisp
-  (use-package lua-mode
-    :ensure t)
-#+end_src
-
 #+begin_src emacs-lisp
   (require 'eglot)
 
@@ -568,4 +589,12 @@
   	     (lambda (buf status)
   	       (when (string-match-p "finished" status)
   		 (run-at-time 1 nil 'delete-windows-on buf))))
+#+end_src
+
+* SQL INDENT
+#+begin_src emacs-lisp
+  (use-package sql-indent
+    :ensure t
+    :defer t
+    :hook ((sql-mode . sqlind-minor-mode)))
 #+end_src
