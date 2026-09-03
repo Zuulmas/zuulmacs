@@ -583,6 +583,7 @@
 * DELETE BACKUP AND AUTOSAVES
 #+begin_src emacs-lisp
   (defun my/delete-backup-files ()
+    "Delete backup and autosave files"
     (interactive)
     (let ((dir (expand-file-name "~/.cache/emacs/saves/")))
       (dolist (file (directory-files dir t "^[^.].*"))
