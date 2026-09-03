@@ -141,9 +141,7 @@
 ** Nerd icons
 #+begin_src emacs-lisp
   (use-package nerd-icons
-    :ensure t
-    :custom
-    (nerd-icons-font-family "JetBrainsMono Nerd Font"))
+    :ensure t)
 #+end_src
 
 * GUI TWEAKS
