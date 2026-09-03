@@ -44,6 +44,7 @@
 - [[#multiple-cursor][MULTIPLE CURSOR]]
 - [[#reload-config][RELOAD CONFIG]]
 - [[#kill-all-buffers][KILL ALL BUFFERS]]
+- [[#delete-backup-and-autosaves][DELETE BACKUP AND AUTOSAVES]]
 - [[#compile][COMPILE]]
 - [[#sql-indent][SQL INDENT]]
 
@@ -97,6 +98,9 @@
 
   ;; Compile 
   (global-set-key (kbd "C-c c") 'compile)
+
+  ;; Delete backupfiles
+  (global-set-key (kbd "C-c d") 'my/delete-backup-files)
 #+end_src
 
 ** WHICH KEY
@@ -574,6 +578,17 @@
       (unless (eq buf (current-buffer))
         (kill-buffer buf)
         (message "Buffers killed"))))
+#+end_src
+
+* DELETE BACKUP AND AUTOSAVES
+#+begin_src emacs-lisp
+  (defun my/delete-backup-files ()
+    (interactive)
+    (let ((dir (expand-file-name "~/.cache/emacs/saves/")))
+      (dolist (file (directory-files dir t "^[^.].*"))
+        (when (file-regular-p file)
+  	(delete-file file)))
+      (message "Files in %s deleted" dir)))
 #+end_src
 
 * COMPILE
