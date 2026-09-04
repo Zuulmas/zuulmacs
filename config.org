@@ -100,7 +100,7 @@
   (global-set-key (kbd "C-c c") 'compile)
 
   ;; Delete backupfiles
-  (global-set-key (kbd "C-c d") 'my/delete-backup-files)
+  (global-set-key (kbd "C-c d f") 'my/delete-backup-files)
 #+end_src
 
 ** WHICH KEY
