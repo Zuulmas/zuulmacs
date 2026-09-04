@@ -584,7 +584,7 @@
     "Delete backup and autosave files"
     (interactive)
     (let ((dir (expand-file-name "~/.cache/emacs/saves/")))
-      (dolist (file (directory-files dir t "^[^.].*"))
+      (dolist (file (directory-files dir t "^[^.]"))
         (when (file-regular-p file)
   	(delete-file file)))
       (message "Files in %s deleted" dir)))
