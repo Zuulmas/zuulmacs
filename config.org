@@ -129,13 +129,21 @@
 ** Setting the fonts
 #+begin_src emacs-lisp
   (set-face-attribute 'default nil
-      :font "JetBrainsMono Nerd Font"
-      :height 110
-      :weight 'regular)
-    (set-face-attribute 'fixed-pitch nil
-      :font "JetBrainsMono Nerd Font"
-      :height 110
-      :weight 'regular)
+  		    :font "JetBrainsMono Nerd Font"
+  		    :height 110
+  		    :weight 'regular)
+  (set-face-attribute 'fixed-pitch nil
+  		    :font "JetBrainsMono Nerd Font"
+  		    :height 110
+  		    :weight 'regular)
+
+  (defun my/setup-nerd-icons (&optional frame)
+    "Ensure nerd-icons fonts are rendered when a frame is created in emacsclient."
+    (when (display-graphic-p frame)
+      (set-fontset-font t 'unicode (font-spec :family "Symbols Nerd Font Mono") nil 'prepend)))
+
+  (add-hook 'after-make-frame-functions 'my/setup-nerd-icons)
+  (add-hook 'after-init-hook 'my/setup-nerd-icons)
 #+end_src
 
 ** Nerd icons
@@ -163,7 +171,7 @@
     :ensure t
     :init
     (setq doom-themes-enable-bold t
-          doom-themes-enable-italic t)
+  	doom-themes-enable-italic t)
     :config
     (load-theme 'doom-tokyo-night t)
     (doom-themes-visual-bell-config)
