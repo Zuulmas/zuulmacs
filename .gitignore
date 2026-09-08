@@ -4,6 +4,7 @@ eln-cache/
 url/
 auto-save-list/
 recentf
+recentf.eld
 .cache
 config.el
 custom-vars.el
