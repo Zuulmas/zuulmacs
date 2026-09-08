@@ -45,6 +45,7 @@
 - [[#reload-config][RELOAD CONFIG]]
 - [[#kill-all-buffers][KILL ALL BUFFERS]]
 - [[#delete-backup-and-autosaves][DELETE BACKUP AND AUTOSAVES]]
+- [[#delete-eww-cache][DELETE EWW CACHE]]
 - [[#compile][COMPILE]]
 - [[#sql-indent][SQL INDENT]]
 
@@ -100,7 +101,10 @@
   (global-set-key (kbd "C-c c") 'compile)
 
   ;; Delete backupfiles
-  (global-set-key (kbd "C-c d f") 'my/delete-backup-files)
+  (global-set-key (kbd "C-c d b") 'my/delete-backup-files)
+
+  ;;Delete eww cache folder
+  (global-set-key (kbd "C-c d e") 'my/delete-eww-cache)
 #+end_src
 
 ** WHICH KEY
@@ -580,10 +584,11 @@
   (defun my/kill-buffs ()
     "Kill all open buffers (except *Messages*)"
     (interactive)
-    (dolist (buf (buffer-list))
-      (unless (eq buf (current-buffer))
-        (kill-buffer buf)
-        (message "Buffers killed"))))
+    (when (yes-or-no-p "Kill all buffers?")
+      (dolist (buf (buffer-list))
+        (unless (eq buf (current-buffer))
+  	(kill-buffer buf)
+  	(message "Buffers killed")))))
 #+end_src
 
 * DELETE BACKUP AND AUTOSAVES
@@ -591,13 +596,27 @@
   (defun my/delete-backup-files ()
     "Delete backup and autosave files"
     (interactive)
-    (let ((dir (expand-file-name "~/.cache/emacs/saves/")))
-      (dolist (file (directory-files dir t "^[^.]"))
-        (when (file-regular-p file)
-  	(delete-file file)))
-      (message "Files in %s deleted" dir)))
+    (when (yes-or-no-p "Delete backup and autosaves?")
+      (let ((dir (expand-file-name "~/.cache/emacs/saves/")))
+        (dolist (file (directory-files dir t "^[^.]"))
+  	(when (file-regular-p file)
+  	  (delete-file file)))
+        (message "Files in %s deleted" dir))))
 #+end_src
 
+* DELETE EWW CACHE
+#+begin_src emacs-lisp
+  (defun my/delete-eww-cache ()
+    "Delete eww cache folder"
+    (interactive)
+    (when (yes-or-no-p "Delete eww cache folder?")
+      (let ((dir (expand-file-name "~/.config/emacs/url")))
+        (if (file-directory-p dir)
+  	  (progn
+  	    (delete-directory dir t)
+  	    (message "eww cache deleted"))
+  	(message "No eww cache folder found - already deleted")))))
+#+end_src
 * COMPILE
 #+begin_src emacs-lisp
   ;; Scroll the compilation buffer to follow output
