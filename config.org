@@ -617,6 +617,7 @@
   	    (message "eww cache deleted"))
   	(message "No eww cache folder found - already deleted")))))
 #+end_src
+
 * COMPILE
 #+begin_src emacs-lisp
   ;; Scroll the compilation buffer to follow output
