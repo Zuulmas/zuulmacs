@@ -42,10 +42,12 @@
   - [[#speedbar-config][Speedbar config]]
   - [[#speedbar-icons][Speedbar icons]]
 - [[#multiple-cursor][MULTIPLE CURSOR]]
-- [[#reload-config][RELOAD CONFIG]]
-- [[#kill-all-buffers][KILL ALL BUFFERS]]
-- [[#delete-backup-and-autosaves][DELETE BACKUP AND AUTOSAVES]]
-- [[#delete-eww-cache][DELETE EWW CACHE]]
+- [[#custom-functions][CUSTOM FUNCTIONS]]
+  - [[#reload-config][Reload config]]
+  - [[#kill-all-buffers][Kill all buffers]]
+  - [[#delete-backup-and-autosaves][Delete backup and autosaves]]
+  - [[#delete-auctex-auto-files][Delete AucTeX auto files]]
+  - [[#delete-eww-cache][Delete EWW cache]]
 - [[#compile][COMPILE]]
 - [[#sql-indent][SQL INDENT]]
 - [[#latex][LATEX]]
@@ -109,6 +111,9 @@
 
   ;;Delete eww cache folder
   (global-set-key (kbd "C-c d e") 'my/delete-eww-cache)
+
+  ;; Delete AucTeX auto files
+  (global-set-key (kbd "C-c d a") 'my/delete-auctex-auto)
 #+end_src
 
 ** WHICH KEY
@@ -574,7 +579,9 @@
     :ensure t)
 #+end_src
 
-* RELOAD CONFIG
+
+* CUSTOM FUNCTIONS
+** Reload config
 #+begin_src emacs-lisp
   (defun my/reload-config ()
     "Reloads GNU Emacs config file"
@@ -586,7 +593,7 @@
         (message "No config file found"))))
 #+end_src
 
-* KILL ALL BUFFERS
+** Kill all buffers
 #+begin_src emacs-lisp
   (defun my/kill-buffs ()
     "Kill all open buffers (except *Messages*)"
@@ -598,7 +605,7 @@
   	(message "Buffers killed")))))
 #+end_src
 
-* DELETE BACKUP AND AUTOSAVES
+** Delete backup and autosaves
 #+begin_src emacs-lisp
   (defun my/delete-backup-files ()
     "Delete backup and autosave files"
@@ -611,7 +618,20 @@
         (message "Files in %s deleted" dir))))
 #+end_src
 
-* DELETE EWW CACHE
+** Delete AucTeX auto files
+#+begin_src emacs-lisp
+  (defun my/delete-auctex-auto ()
+    "Delete AucTeX auto files"
+    (interactive)
+    (when (yes-or-no-p "Delete AucTeX auto files?")
+      (let ((dir (expand-file-name "~/.cache/emacs/auctex-auto/")))
+        (dolist (file (directory-files dir t "^[^.]"))
+  	(when (file-regular-p file)
+  	  (delete-file file)))
+        (message "Files in %s deleted" dir))))
+#+end_src
+
+** Delete EWW cache
 #+begin_src emacs-lisp
   (defun my/delete-eww-cache ()
     "Delete eww cache folder"
@@ -658,7 +678,8 @@
     :init
     (setq TeX-auto-save t
   	TeX-parse-self t
-  	TeX-master nil))
+  	TeX-master nil
+  	TeX-auto-local (expand-file-name "auctex-auto/" "~/.cache/emacs/")))
 #+end_src
 
 ** Company-auctex
