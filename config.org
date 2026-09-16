@@ -48,6 +48,10 @@
 - [[#delete-eww-cache][DELETE EWW CACHE]]
 - [[#compile][COMPILE]]
 - [[#sql-indent][SQL INDENT]]
+- [[#latex][LATEX]]
+  - [[#auctex][Auctex]]
+  - [[#company-auctex][Company-auctex]]
+  - [[#company-bibtex][Company-bibtex]]
 
 * LOAD FIRST
 ** GNU ELPA & MELPA
@@ -643,3 +647,33 @@
     :defer t
     :hook ((sql-mode . sqlind-minor-mode)))
 #+end_src
+
+* LATEX
+** Auctex
+#+begin_src emacs-lisp
+  (use-package auctex
+    :ensure t
+    :hook (LaTeX-mode . visual-line-mode)
+    :hook (LaTeX-mode . flyspell-mode)
+    :init
+    (setq TeX-auto-save t
+  	TeX-parse-self t
+  	TeX-master nil))
+#+end_src
+
+** Company-auctex
+#+begin_src emacs-lisp
+  (use-package company-auctex
+    :ensure t
+    :after  (company auctex)
+    :config (company-auctex-init))
+#+end_src
+
+** Company-bibtex
+#+begin_src emacs-lisp
+  (use-package company-bibtex
+    :ensure t
+    :after company)
+#+end_src
+
+
