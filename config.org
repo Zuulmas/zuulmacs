@@ -665,7 +665,7 @@
   (use-package sql-indent
     :ensure t
     :defer t
-    :hook ((sql-mode . sqlind-minor-mode)))
+    :hook (sql-mode . sqlind-minor-mode))
 #+end_src
 
 * LATEX
