@@ -197,9 +197,9 @@
 #+begin_src emacs-lisp
   (use-package doom-themes
     :ensure t
-    :init
-    (setq doom-themes-enable-bold t
-  	doom-themes-enable-italic t)
+    :custom
+    (doom-themes-enable-bold t)
+    (doom-themes-enable-italic t)
     :config
     (load-theme 'doom-tokyo-night t)
     (doom-themes-visual-bell-config)
