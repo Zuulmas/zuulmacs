@@ -11,6 +11,7 @@
   - [[#which-key][WHICH KEY]]
   - [[#macos][macOS]]
 - [[#fonts][FONTS]]
+  - [[#check-if-fonts-are-installed][Check if fonts are installed]]
   - [[#setting-the-fonts][Setting the fonts]]
   - [[#nerd-icons][Nerd icons]]
 - [[#gui-tweaks][GUI TWEAKS]]
@@ -141,21 +142,30 @@
 #+end_src
 
 * FONTS
+** Check if fonts are installed
+#+begin_src emacs-lisp
+  (defun my/font-available (font-name &optional frame)
+    "Checks if a specifc font is installed, and which frame is being used"
+    (member font-name (font-family-list frame)))
+#+end_src
+
 ** Setting the fonts
 #+begin_src emacs-lisp
-  (set-face-attribute 'default nil
-  		    :font "JetBrainsMono Nerd Font"
-  		    :height 110
-  		    :weight 'regular)
-  (set-face-attribute 'fixed-pitch nil
-  		    :font "JetBrainsMono Nerd Font"
-  		    :height 110
-  		    :weight 'regular)
+  (when (my/font-available "JetBrainsMono Nerd Font")
+    (set-face-attribute 'default nil
+  		      :font "JetBrainsMono Nerd Font"
+  		      :height 110
+  		      :weight 'regular)
+    (set-face-attribute 'fixed-pitch nil
+  		      :font "JetBrainsMono Nerd Font"
+  		      :height 110
+  		      :weight 'regular))
 
   (defun my/setup-nerd-icons (&optional frame)
     "Ensure nerd-icons fonts are rendered when a frame is created in emacsclient."
-    (when (display-graphic-p frame)
-      (set-fontset-font t 'unicode (font-spec :family "Symbols Nerd Font Mono") nil 'prepend)))
+    (when (and (display-graphic-p frame)
+  	     (my/font-available "JetBrainsMono Nerd Font" frame))
+      (set-fontset-font t 'unicode (font-spec :family "JetBrainsMono Nerd Font") nil 'prepend)))
 
   (add-hook 'after-make-frame-functions 'my/setup-nerd-icons)
   (add-hook 'after-init-hook 'my/setup-nerd-icons)
@@ -164,7 +174,10 @@
 ** Nerd icons
 #+begin_src emacs-lisp
   (use-package nerd-icons
-    :ensure t)
+    :if (my/font-available "JetBrainsMono Nerd Font")
+    :ensure t
+    :custom
+    (nerd-icons-font-family "JetBrainsMono Nerd Font"))
 #+end_src
 
 * GUI TWEAKS
