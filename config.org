@@ -89,7 +89,7 @@
   ;; Magit -- More to be added
   (global-set-key (kbd "C-c g s") 'magit-status)
   (global-set-key (kbd "C-c g d") 'magit-diff)
-  (global-set-key (kkd "C-c g p") 'magit-pull)
+  (global-set-key (kbd "C-c g p") 'magit-pull)
 
   ;; Multiple cursors
   (global-set-key (kbd "C->") 'mc/mark-next-like-this)
