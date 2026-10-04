@@ -55,6 +55,7 @@
   - [[#auctex][Auctex]]
   - [[#company-auctex][Company-auctex]]
   - [[#company-bibtex][Company-bibtex]]
+- [[#tramp][TRAMP]]
 
 * LOAD FIRST
 ** GNU ELPA & MELPA
@@ -331,27 +332,26 @@
       (nerd-icons-icon-for-file file)))
 
   (defun my/nid-display-subdir (path pos)
-    "Add icons to every entry belonging to the subdirectory PATH.
-  POS is that subdirectory's starting position in `dired-subdir-alist'."
+    "Add icons to every entry belonging to the subdirectory PATH."
     (unless (member path my/nid--subdirs)
       (push path my/nid--subdirs)
       (let ((buffer-read-only nil)
-  	  (end (save-excursion (goto-char pos) (dired-subdir-max))))
+            (end (save-excursion (goto-char pos) (dired-subdir-max))))
         (save-excursion
-  	(goto-char pos)
-  	(dired-goto-next-file)
-  	(while (and (not (eobp)) (< (point) end))
-  	  (when (dired-move-to-filename nil)
-  	    (when-let* ((file (dired-get-filename nil t)))
-  	      (insert (my/nid-icon file) " ")))
-  	  (forward-line 1))))
+          (goto-char pos)
+          (dired-goto-next-file)
+          (while (and (not (eobp)) (< (point) end))
+            (when (dired-move-to-filename nil)
+              (when-let* ((file (dired-get-filename nil t)))
+                (insert (my/nid-icon file) " ")))
+            (forward-line 1))))
       (set-buffer-modified-p nil)))
 
   (defun my/nid-display ()
-    "Add icons to the current Dired buffer after it has been read.
-  Runs once per buffer; every directory in `dired-subdir-alist' is
-  handled via `my/nid-display-subdir'."
-    (when (and (display-graphic-p) (not my/nid--displayed))
+    "Add icons to the current Dired buffer after it has been read."
+    (when (and (display-graphic-p)
+               (not my/nid--displayed)
+               (my/font-available "JetBrainsMono Nerd Font"))  
       (setq my/nid--displayed t)
       (dolist (entry dired-subdir-alist)
         (my/nid-display-subdir (car entry) (cdr entry)))))
@@ -362,26 +362,21 @@
           my/nid--subdirs nil))
 
   (defun my/nid-insert-subdir (&rest args)
-    "Add icons when a new subdirectory is inserted (`i').
-  ARGS is whatever `dired-insert-subdir' was called with; its first
-  element is the path of the subdirectory that was just inserted."
+    "Add icons when a new subdirectory is inserted (`i')."
     (let* ((path (file-name-as-directory (car args)))
-  	 (pos (cdr (assoc path dired-subdir-alist))))
-      (when pos
+           (pos (cdr (assoc path dired-subdir-alist))))
+      (when (and pos (my/font-available "JetBrainsMono Nerd Font"))
         (my/nid-display-subdir path pos))))
 
   (defun my/nid-new-entry (file &rest _)
     "Add an icon when Dired inserts a single new entry for FILE."
-    (let ((buffer-read-only nil))
-      (insert (my/nid-icon file) " ")))
+    (when (my/font-available "JetBrainsMono Nerd Font")
+      (let ((buffer-read-only nil))
+        (insert (my/nid-icon file) " "))))
 
-  ;; Automatically display icons in every Dired buffer.
   (add-hook 'dired-after-readin-hook 'my/nid-display)
-  ;; Handle subdirectories inserted with `i`.
   (advice-add 'dired-insert-subdir :after 'my/nid-insert-subdir)
-  ;; Reset our state before Dired refreshes with `g`.
   (advice-add 'dired-revert :before 'my/nid-reset)
-  ;; Handle files added dynamically to an existing Dired buffer.
   (advice-add 'dired-add-entry :after 'my/nid-new-entry)
 #+end_src
 
@@ -712,4 +707,27 @@
     :after company)
 #+end_src
 
+* TRAMP 
+#+begin_src emacs-lisp
+  ;; Use SSH instead of SCP for remote connections.
+  (setq tramp-default-method "ssh")
+  
+  ;; Allow caching of remote file names for better performance.
+  (setq remote-file-name-inhibit-cache nil)
+
+  ;; Disable automatic rereading of remote directories.
+  (setq tramp-completion-reread-directory-timeout nil)
+
+  ;; Use the same backup settings for remote files.
+  (setq tramp-backup-directory-alist backup-directory-alist)
+
+  ;; Disable backups for remote files.
+  (add-to-list 'backup-directory-alist (cons tramp-file-name-regexp nil))
+
+  ;; Prevent lock files from being created for remote files.
+  (setq remote-file-name-inhibit-locks t)
+
+  ;; Disable automatic reloading of remote files when they change.
+  (setq auto-revert-remote-files nil)
+#+end_src
 
