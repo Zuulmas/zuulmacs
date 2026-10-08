@@ -485,6 +485,12 @@
         (previous-buffer)
       (eshell)))
 
+  ;; Close the buffer when the shell exits.
+  (setq eshell-destroy-buffer-when-process-dies t)
+
+  ;; No line numbers in eshell
+  (add-hook 'eshell-mode-hook (lambda () (display-line-numbers-mode -1)))
+
   (use-package eshell-syntax-highlighting
     :ensure t
     :after eshell
