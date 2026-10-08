@@ -3,6 +3,7 @@ eshell/
 eln-cache/
 url/
 auto-save-list/
+transient/
 recentf
 recentf.eld
 .cache
