@@ -56,6 +56,7 @@
   - [[#company-auctex][Company-auctex]]
   - [[#company-bibtex][Company-bibtex]]
 - [[#tramp][TRAMP]]
+- [[#pet][PET]]
 
 * LOAD FIRST
 ** GNU ELPA & MELPA
@@ -747,3 +748,10 @@
   (setq tramp-use-connection-share nil)
 #+end_src
 
+* PET
+#+begin_src emacs-lisp
+  (use-package pet
+    :ensure t
+    :config
+    (add-hook 'python-base-mode-hook 'pet-mode -10))
+#+end_src
