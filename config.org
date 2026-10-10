@@ -56,7 +56,8 @@
   - [[#company-auctex][Company-auctex]]
   - [[#company-bibtex][Company-bibtex]]
 - [[#tramp][TRAMP]]
-- [[#pet][PET]]
+- [[#python-venv][PYTHON VENV]]
+- [[#cmake-mode][CMake MODE]]
 
 * LOAD FIRST
 ** GNU ELPA & MELPA
@@ -748,10 +749,30 @@
   (setq tramp-use-connection-share nil)
 #+end_src
 
-* PET
+* PYTHON VENV
 #+begin_src emacs-lisp
-  (use-package pet
+  (defun my/venv-activate ()
+    "Make this buffer use the nearest .venv, if there is one."
+    (let* ((root (locate-dominating-file default-directory ".venv"))
+  	 (venv (and root (expand-file-name ".venv" root)))
+  	 (bin  (and venv (expand-file-name "bin" venv))))
+      (when (and bin (file-directory-p bin))
+        ;; Buffer-local, so other projects aren't affected.
+        (setq-local exec-path (cons bin exec-path))
+        (setq-local process-environment
+  		  (append (list (concat "VIRTUAL_ENV=" venv)
+  				(concat "PATH=" bin path-separator (getenv "PATH")))
+  			  process-environment))
+        (setq-local python-shell-interpreter (expand-file-name "python" bin)))))
+
+  ;; Depth -10 runs this before `eglot-ensure', so the server starts
+  ;; with the venv already in its environment.
+  (add-hook 'python-base-mode-hook 'my/venv-activate -10)
+#+end_src
+
+* CMake MODE
+#+begin_src emacs-lisp
+  (use-package cmake-mode
     :ensure t
-    :config
-    (add-hook 'python-base-mode-hook 'pet-mode -10))
+    :mode ("CMakeLists\\.txt\\'" "\\.cmake\\'"))
 #+end_src
