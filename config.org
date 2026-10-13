@@ -30,6 +30,7 @@
   - [[#table-of-contents][Table Of Contents]]
   - [[#hide-leading-stars][Hide leading stars]]
   - [[#indented][Indented]]
+  - [[#languages][Languages]]
 - [[#flycheck][FLYCHECK]]
 - [[#company][COMPANY]]
 - [[#language-support][LANGUAGE SUPPORT]]
@@ -420,6 +421,16 @@
 ** Indented
 #+begin_src emacs-lisp
   (setq org-startup-indented t)
+#+end_src
+
+** Languages
+#+begin_src emacs-lisp
+  (org-babel-do-load-languages
+   'org-babel-load-languages
+   '((python     . t)
+     (C          . t)
+     (emacs-lisp . t)
+     (shell      . t)))
 #+end_src
 
 * FLYCHECK
