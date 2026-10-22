@@ -1,5 +1,4 @@
 elpa/
-eshell/
 eln-cache/
 url/
 auto-save-list/
@@ -10,3 +9,5 @@ recentf.eld
 config.el
 custom-vars.el
 tramp
+history
+lastdir
