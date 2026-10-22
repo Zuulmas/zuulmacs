@@ -394,7 +394,8 @@
   (setq auto-save-file-name-transforms '((".*" "~/.cache/emacs/saves/" t)))
   (setq create-lockfiles nil)
 
-  (setq-default c-basic-offset 4)   ;; TAB width 4 for C mode
+  (setq-default c-basic-offset 4)   
+  (setq-default c-basic-indent 4)
   (setq-default cursor-type 'bar)   ;; Fix text cursor
 
   ;; Move customization variables to a separate file and load it
