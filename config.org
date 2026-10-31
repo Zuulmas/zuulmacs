@@ -31,6 +31,7 @@
   - [[#hide-leading-stars][Hide leading stars]]
   - [[#indented][Indented]]
   - [[#languages][Languages]]
+  - [[#support][Support]]
 - [[#flycheck][FLYCHECK]]
 - [[#company][COMPANY]]
 - [[#language-support][LANGUAGE SUPPORT]]
@@ -432,6 +433,12 @@
      (C          . t)
      (emacs-lisp . t)
      (shell      . t)))
+#+end_src
+
+** Support
+#+begin_src emacs-lisp
+  (use-package rust-mode
+    :ensure t)
 #+end_src
 
 * FLYCHECK
