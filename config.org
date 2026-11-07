@@ -31,10 +31,11 @@
   - [[#hide-leading-stars][Hide leading stars]]
   - [[#indented][Indented]]
   - [[#languages][Languages]]
-  - [[#support][Support]]
 - [[#flycheck][FLYCHECK]]
 - [[#company][COMPANY]]
 - [[#language-support][LANGUAGE SUPPORT]]
+  - [[#language-server-protocol][Language Server Protocol]]
+  - [[#modes][Modes]]
 - [[#shells][SHELLS]]
   - [[#ansi-shell][ansi-shell]]
   - [[#eshell][eshell]]
@@ -435,12 +436,6 @@
      (shell      . t)))
 #+end_src
 
-** Support
-#+begin_src emacs-lisp
-  (use-package rust-mode
-    :ensure t)
-#+end_src
-
 * FLYCHECK
 #+begin_src emacs-lisp
   (use-package flycheck
@@ -458,6 +453,7 @@
 #+end_src
 
 * LANGUAGE SUPPORT
+** Language Server Protocol
 #+begin_src emacs-lisp
   (require 'eglot)
 
@@ -489,7 +485,13 @@
   (add-hook 'js-mode-hook 'eglot-ensure)
   (add-hook 'js-ts-mode-hook 'eglot-ensure)
 #+end_src
-  
+
+** Modes
+#+begin_src emacs-lisp
+  (use-package rust-mode
+    :ensure t)
+#+end_src
+
 * SHELLS
 ** ansi-shell
 #+begin_src emacs-lisp
