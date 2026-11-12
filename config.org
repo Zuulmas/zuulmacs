@@ -484,6 +484,14 @@
 
   (add-hook 'js-mode-hook 'eglot-ensure)
   (add-hook 'js-ts-mode-hook 'eglot-ensure)
+
+
+  (add-to-list 'eglot-server-programs
+  	     '((rust-ts-mode rust-mode) .
+  	       ("rust-analyzer" :initializationOptions (:check (:command "clippy")))))
+
+  (add-hook 'rust-mode-hook 'eglot-ensure)
+  (add-hook 'rust-ts-mode-hook 'eglot-ensure)
 #+end_src
 
 ** Modes
