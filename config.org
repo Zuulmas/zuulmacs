@@ -123,6 +123,9 @@
 
   ;; Delete AucTeX auto files
   (global-set-key (kbd "C-c d a") 'my/delete-auctex-auto)
+
+  ;; Delete DocView cache
+  (global-set-key (kbd "C-c d d") 'my/delete-docview-cache)
 #+end_src
 
 ** WHICH KEY
@@ -394,6 +397,7 @@
 
   (setq backup-directory-alist '((".*" . "~/.cache/emacs/saves/")))
   (setq auto-save-file-name-transforms '((".*" "~/.cache/emacs/saves/" t)))
+  (setq doc-view-cache-directory "~/.cache/emacs/docview")
   (setq create-lockfiles nil)
 
   (setq-default c-basic-offset 4)   
@@ -693,6 +697,19 @@
   	    (delete-directory dir t)
   	    (message "eww cache deleted"))
   	(message "No eww cache folder found - already deleted")))))
+#+end_src
+
+#+begin_src emacs-lisp
+  (defun my/delete-docview-cache ()                                                                              
+    "Delete DocView cache files"                                                                                               
+    (interactive)                                                            
+    (when (yes-or-no-p "Delete Docview cache folder?")                                                                       
+      (let ((dir (expand-file-name "~/.cache/emacs/docview")))                                                                    
+        (if (file-directory-p dir)                                                                              
+  	  (progn                                                                                                                
+  	    (delete-directory dir t)                                                                                            
+  	    (message "Docview cache deleted"))                                                                                  
+  	(message "No cache folder found - already deleted"))))) 
 #+end_src
 
 * COMPILE
