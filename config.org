@@ -115,6 +115,9 @@
   ;; Compile 
   (global-set-key (kbd "C-c c") 'compile)
 
+  ;; Shell command
+  (global-set-key (kbd "C-c s") 'shell-command)
+
   ;; Delete backupfiles
   (global-set-key (kbd "C-c d b") 'my/delete-backup-files)
 
@@ -719,13 +722,7 @@
 
   ;; Change prefilled compile command
   (setq compile-command "")
-
-  ;; Auto-close the compilation window on success
-  (add-to-list 'compilation-finish-functions
-  	     (lambda (buf status)
-  	       (when (string-match-p "finished" status)
-  		 (run-at-time 1 nil 'delete-windows-on buf))))
-#+end_src
+  #+end_src
 
 * SQL INDENT
 #+begin_src emacs-lisp
