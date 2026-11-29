@@ -10,6 +10,9 @@
 			 (my/font-available "JetBrains Mono" frame))
 	(set-fontset-font t 'unicode (font-spec :family "JetBrains Mono") nil 'prepend)))
 
+(add-hook 'after-make-frame-functions 'my/setup-nerd-icons)
+(add-hook 'after-init-hook 'my/setup-nerd-icons)
+
 (defvar my/dired-open-alist
   (cond
    ((eq system-type 'gnu/linux)

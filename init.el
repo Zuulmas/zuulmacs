@@ -38,9 +38,6 @@
 			  :height 110
 			  :weight 'regular))
 
-(add-hook 'after-make-frame-functions 'my/setup-nerd-icons)
-(add-hook 'after-init-hook 'my/setup-nerd-icons)
-
 
 (when (eq system-type 'gnu/linux)
   (add-to-list 'default-frame-alist '(alpha-background . 90)))
