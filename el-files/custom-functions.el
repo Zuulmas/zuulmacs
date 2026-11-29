@@ -129,9 +129,6 @@
   (interactive)
   (ansi-term (executable-find "zsh")))
 
-;; Disable line numbers in ansi-term 
-(add-hook 'term-mode-hook (lambda () (display-line-numbers-mode -1)))
-
 (defun my/toggle-eshell ()
   (interactive)
   (if (derived-mode-p 'eshell-mode)

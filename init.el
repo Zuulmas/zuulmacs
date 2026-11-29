@@ -77,14 +77,12 @@
 
 ;; No line numbers in eshell
 (add-hook 'eshell-mode-hook (lambda () (display-line-numbers-mode -1)))
-
+(add-hook 'term-mode-hook (lambda () (display-line-numbers-mode -1)))
 
 (if (> emacs-major-version 30)
     (setq speedbar-prefer-window t))
 
 (setq speedbar-use-images t)
-(setq speedbar-directory-unshown-regexp "^$")
-
 
 ;; Scroll the compilation buffer to follow output
 (setq compilation-scroll-output t)
