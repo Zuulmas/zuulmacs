@@ -20,6 +20,7 @@
 (scroll-bar-mode -1)
 (tool-bar-mode -1)
 (global-display-line-numbers-mode 1)
+(setq display-line-numbers 'relative)
 (setq inhibit-startup-screen t)
 
 (defvar my/modules '("custom-functions" "packages" "keybinds" "mac" "languages")
@@ -42,9 +43,9 @@
 (when (eq system-type 'gnu/linux)
   (add-to-list 'default-frame-alist '(alpha-background . 90)))
 
-(setq use-file-dialog nil)        ;; No file dialog
-(setq use-dialog-box nil)         ;; No dialog box
-(setq pop-up-windows nil)         ;; No popup windows
+(setq use-file-dialog nil)
+(setq use-dialog-box nil)
+(setq pop-up-windows nil)
 
 (setq backup-directory-alist '((".*" . "~/.cache/emacs/saves/")))
 (setq auto-save-file-name-transforms '((".*" "~/.cache/emacs/saves/" t)))
@@ -100,3 +101,5 @@
 (setq ido-enable-flex-matching t)
 (setq ido-everywhere t)
 (ido-mode 1)
+
+;;; init.el ends here
