@@ -11,3 +11,4 @@ custom-vars.el
 tramp
 history
 lastdir
+ido.last
