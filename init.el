@@ -20,14 +20,22 @@
 (scroll-bar-mode -1)
 (tool-bar-mode -1)
 (global-display-line-numbers-mode 1)
+
 (setq display-line-numbers-type 'relative)
 (setq inhibit-startup-screen t)
+(setq ido-enable-flex-matching t)
+(setq ido-everywhere t)
+
+(ido-mode 1)
+
+(setq custom-file (locate-user-emacs-file "custom-vars.el"))
+(load custom-file 'noerror 'nomessage)
 
 (defvar my/modules '("custom-functions" "packages" "keybinds" "mac" "languages")
   "Config modules in el-files/, loaded in this order.")
 
 (dolist (m my/modules)
-  (load (expand-file-name (concat "el-files/" m) user-emacs-directory)))
+  (load (locate-user-emacs-file (concat "el-files/" m))))
 
 (when (my/font-available "JetBrains Mono")
   (set-face-attribute 'default nil
@@ -38,7 +46,6 @@
 		      :font "JetBrains Mono"
 			  :height 110
 			  :weight 'regular))
-
 
 (when (eq system-type 'gnu/linux)
   (add-to-list 'default-frame-alist '(alpha-background . 90)))
@@ -54,10 +61,6 @@
 
 (setq-default c-basic-offset 4)
 (setq-default tab-width 4)
-
-;; Move customization variables to a separate file and load it
-(setq custom-file (locate-user-emacs-file "custom-vars.el"))
-(load custom-file 'noerror 'nomessage)
 
 (electric-pair-mode 1)            ;; Inserts matching closing characters
 (show-paren-mode 1)               ;; Highlights matching ()
@@ -97,9 +100,5 @@
 
 ;; Let ~/.ssh/config ControlMaster settings apply instead of TRAMP's own.
 (setq tramp-use-connection-share nil)
-
-(setq ido-enable-flex-matching t)
-(setq ido-everywhere t)
-(ido-mode 1)
 
 ;;; init.el ends here
