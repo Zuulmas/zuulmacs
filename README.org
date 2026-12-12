@@ -1,10 +1,23 @@
 #+TITLE: Zuulmacs
-#+DESCRIPTION: My GNU Emacs config
+#+DESCRIPTION: GNU Emacs configuration
 
 * About
-This is my own customized GNU Emacs configuration.
-You may find it helpful if you are setting up your own GNU Emacs environment.
+Zuulmacs is my personal GNU Emacs configuration
 
-This is still a work in progess...
+The configuration aims to keep things simple, lightweight, and easy to customize. Feel free to explore, borrow, or modify anything for your own Emacs setup.
 
+* Installation
+Clone this repository or download it as a ZIP archive into one of the following directories:
+
+- =~/.emacs.d/=
+- =~/.config/emacs/=
+
+Make sure to back up your existing Emacs configuration before installing.
+
+Launch Emacs to get started.
+
+* Configuration
+This configuration is a work in progress and evolves alongside my workflow.
+
+Feel free to use it as inspiration for your own Emacs environment.
 
