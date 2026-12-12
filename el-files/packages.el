@@ -51,12 +51,12 @@
   :ensure t)
 
 (use-package diff-hl
- :ensure t
- :hook ((prog-mode . diff-hl-mode)
-        (org-mode . diff-hl-mode)
-        (magit-pre-refresh . diff-hl-magit-pre-refresh)
-        (magit-post-refresh . diff-hl-magit-post-refresh)
-	 (focus-in . diff-hl-update)))
+  :ensure t
+  :hook ((prog-mode . diff-hl-mode)
+         (org-mode . diff-hl-mode)
+         (magit-pre-refresh . diff-hl-magit-pre-refresh)
+         (magit-post-refresh . diff-hl-magit-post-refresh)
+		 (focus-in . diff-hl-update)))
 
 (use-package multiple-cursors
   :ensure t)
@@ -85,8 +85,17 @@
   :ensure t
   :after company)
 
-
 (use-package cmake-mode
   :ensure t
   :mode ("CMakeLists\\.txt\\'" "\\.cmake\\'"))
 
+(use-package smex
+  :ensure t
+  :config
+  (smex-initialize)
+  :bind
+  ("M-x" . smex)
+  ("M-X" . smex-major-mode-commands)
+  ("C-c C-c M-x" . execute-extended-command))
+
+;;; packages.el ends here
