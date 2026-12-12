@@ -98,4 +98,8 @@
   ("M-X" . smex-major-mode-commands)
   ("C-c C-c M-x" . execute-extended-command))
 
+(use-package rainbow-mode
+  :ensure t
+  :hook (find-file . rainbow-mode))
+
 ;;; packages.el ends here
