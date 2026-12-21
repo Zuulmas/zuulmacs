@@ -102,4 +102,13 @@
   :ensure t
   :hook (find-file . rainbow-mode))
 
+(use-package csv-mode
+  :ensure t
+  :hook (csv-mode . csv-align-mode))
+
+(use-package markdown-mode
+  :ensure t
+  :mode ("README\\.md\\'" . gfm-mode)
+  :init (setq markdown-command "multimarkdown"))
+
 ;;; packages.el ends here
