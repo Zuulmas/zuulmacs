@@ -16,8 +16,13 @@
 (add-hook 'lua-mode-hook 'eglot-ensure)
 (add-hook 'lua-ts-mode-hook 'eglot-ensure)
 
+;; https://docs.basedpyright.com/latest/configuration/language-server-settings/
 (add-to-list 'eglot-server-programs
 	     '((python-mode python-ts-mode) . ("basedpyright-langserver" "--stdio")))
+
+(setq-default eglot-workspace-configuration
+              '(:basedpyright.analysis
+                (:typeCheckingMode "standard")))
 
 (add-hook 'python-mode-hook 'eglot-ensure)
 (add-hook 'python-ts-mode-hook 'eglot-ensure)
