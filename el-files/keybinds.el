@@ -31,8 +31,8 @@
 ;; Compile 
 (global-set-key (kbd "C-c c") 'compile)
 
-;; Shell command
-(global-set-key (kbd "C-c s") 'shell-command)
+;; Async-shell command
+(global-set-key (kbd "C-c s") 'async-shell-command)
 
 ;; Delete backupfiles
 (global-set-key (kbd "C-c d b") 'my/delete-backup-files)
