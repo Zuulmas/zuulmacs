@@ -3,8 +3,6 @@ eln-cache/
 url/
 auto-save-list/
 transient/
-recentf
-recentf.eld
 .cache
 config.el
 custom-vars.el
@@ -13,3 +11,4 @@ history
 lastdir
 ido.last
 smex*
+*.eld
