@@ -18,10 +18,11 @@
 
 ;; https://docs.basedpyright.com/latest/configuration/language-server-settings/
 (add-to-list 'eglot-server-programs
-	     '((python-mode python-ts-mode) . ("basedpyright-langserver" "--stdio")))
+             '((python-mode python-ts-mode)
+               . ("basedpyright-langserver" "--stdio")))
 
 (setq-default eglot-workspace-configuration
-              '(:basedpyright.analysis
+              '(:basedpyright
                 (:typeCheckingMode "standard")))
 
 (add-hook 'python-mode-hook 'eglot-ensure)
