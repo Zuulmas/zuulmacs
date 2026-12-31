@@ -56,7 +56,6 @@
 (setq backup-directory-alist '((".*" . "~/.cache/emacs/saves/")))
 (setq auto-save-file-name-transforms '((".*" "~/.cache/emacs/saves/" t)))
 (setq doc-view-cache-directory "~/.cache/emacs/docview")
-(setq create-lockfiles nil)
 
 (setq-default c-basic-offset 4)
 (setq-default tab-width 4)
@@ -92,12 +91,5 @@
 
 ;; Change prefilled compile command
 (setq compile-command "")
-
-;; Disable backups and lock files for remote files.
-(add-to-list 'backup-directory-alist (cons tramp-file-name-regexp nil))
-(setq remote-file-name-inhibit-locks t)
-
-;; Let ~/.ssh/config ControlMaster settings apply instead of TRAMP's own.
-(setq tramp-use-connection-share nil)
 
 ;;; init.el ends here
